@@ -1,0 +1,35 @@
+NASA's Explorer 33 was supposed to be the first U.S. spacecraft to orbit the Moon but the second stage accelerated too rapidly. Mission planners adopted an alternate mission and put the spacecraft into a highly elliptical Earth orbit that allowed it to come within about 22,000 miles (35,000 kilometers) of the Moon.
+
+Sept. 15, 1971: Mission stops returning useful data
+
+It was hoped that Explorer 33, also known as the Anchored Interplanetary Monitoring Platform (AIMP), would become the first U.S. spacecraft to enter lunar orbit (planned parameters were 800 × 4,000 miles or 1,300 × 6,440 kilometers at a 175-degree inclination), but the Thor Delta E-1 second stage accelerated too rapidly, making it impossible to achieve lunar orbit.
+
+Instead, mission planners adopted an alternate mission that required the probe’s Thiokol TE-M-458 retro-rocket to fire about 6.5 hours after launch. Under the new plan, the spacecraft was put into a highly elliptical Earth orbit of 279,000 × 19,000 miles (449,174 × 30,550 kilometers) at a 28.9-degree inclination. In this orbit, Explorer 33 was high enough to be perturbed by the Moon’s gravitation.
+
+In its new orbit, Explorer 33 approached the Moon on its very first orbit to a distance of 22,000 miles (35,000 kilometers) with subsequent close approaches in Sept., Nov., and Dec. 1966 varying from 25,000 to 37,000 miles (40,000 to 60,000 kilometers).
+
+During this time, the probe returned key data on Earth’s magnetic tail, the interplanetary magnetic field, and radiation. In January 1967, Goddard Space Flight Center engineers used an electric “screwdriver” to restore power to the spacecraft after a temporary blackout. The emergency repair was the most remote repair carried out on a spacecraft to date.
+
+The mission was declared a success by Jan. 1, 1967, and the spacecraft continued to return useful data until Sept. 15, 1971.
+
+Siddiqi, Asif A. Beyond Earth: A Chronicle of Deep Space Exploration, 1958-2016 . NASA History Program Office, 2018.
+
+NASA Space Science Data Coordinated Archive (NSSDCA): Explorer 33
+
+50 Years Ago, NASA’s Copernicus Set the Bar for Space Astronomy
+
+Launch of TIROS 1, World’s 1st Weather Satellite — This Week in Goddard History: March…
+
+Studying the Van Allen Belts 60 Years After America’s First Spacecraft
+
+10 Things to Know About Explorer 1, America’s First Satellite
+
+Discover More Topics From NASA
+
+Webb is the premier observatory of the next decade, serving thousands of astronomers worldwide. It studies every phase in the…
+
+This rover and its aerial sidekick were assigned to study the geology of Mars and seek signs of ancient microbial…
+
+On a mission to “touch the Sun,” NASA's Parker Solar Probe became the first spacecraft to fly through the corona…
+
+NASA’s Juno spacecraft entered orbit around Jupiter in 2016, the first explorer to peer below the planet's dense clouds to…

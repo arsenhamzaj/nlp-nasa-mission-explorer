@@ -1,0 +1,169 @@
+This is not intended to be an exclusive list, and includes mainly papers in the refereed literature.
+
+Astrophysical Results with Stellar Coronagraphy
+
+A companion to AB Pic at the planet/brown dwarf boundary
+
+G. Chauvin, A.-M. Lagrange, B. Zuckerman, et al.
+
+Astrometric and spectroscopic confirmation of a brown dwarf companion to GSC 08047-00232. VLT/NACO deep imaging and spectroscopic observations
+
+G. Chauvin, A.-M. Lagrange, F. Lacombe, et al.
+
+A giant planet candidate near a young brown dwarf. Direct VLT/NACO observations using IR wavefront sensing
+
+G. Chauvin, A.-M. Lagrange, C. Dumas, et al.
+
+Hubble Space Telescope Advanced Camera for Surveys Coronagraphic Imaging of the AU Microscopii Debris Disk
+
+J.E. Krist, D.R. Ardila, D.A. Golimowski, et al.
+
+A Resolved Debris Disk around the G2 V Star HD 107146
+
+D.R. Ardila, D.A. Golimowski, J.E. Krist, et al.
+
+Hubble Space Telescope ACS Coronagraphic Imaging of the Circumstellar Disk around HD 141569A
+
+M. Clampin, J.E. Krist, D.R. Ardila, et al.
+
+Coronagraphic Imaging of 3C 273 with the Advanced Camera for Surveys
+
+A.R. Martel, H.C. Ford, H.D. Tran, et al.
+
+Coronagraphic Imaging with the Hubble Space Telescope and the Space Telescope Imaging Spectrograph
+
+C.A. Grady, C.R. Proffitt, E. Malumuth, B.E. Woodgate, T.R. Gull, C.W. Bowers, S.R. Heap, R.A. Kimble, D. Lindler, P. Plait, and A. Weinberger
+
+Pub. Astron. Soc. Pac. 115 , 1036-1049 (2003).
+
+A search for exozodiacal dust and faint companions around Sirius, Procyon, andAltair with the NICMOS coronagraph
+
+Pub. Astron. Soc. Pac. 112 , 827 (2000).
+
+Searching for faint companions to nearby stars with the Hubble Space Telescope
+
+Pub. Astron. Soc. Pac. 108 , 510-519 (1996).
+
+T. Nakajima, B.R. Oppenheimer, S.R. Kulkarni, D.A. Golimowski, K. Matthews, S.T. Durrance.
+
+A coronagraphic search for Brown Dwarfs around nearby stars
+
+T. Nakajima, S.T. Durrance, D.A. Golimowski, and S.R. Kulkarni
+
+Imaging Faint Sources within a Speckle Halo with Synchronous Interferometric Speckle Subtraction
+
+The Usefulness and Limits of Coronagraphy in the Presence of Pinned Speckles
+
+Suppression of Speckle Noise by Speckle Pinning in Adaptive Optics
+
+Pub. Astron. Soc. Pac. , 114 , 132-136 (2002).
+
+Speckle decorrelation and dynamic range in speckle noise-limited imaging
+
+A. Sivaramakrishnan, J.P. Lloyd, P.E. Hodge, B.A. Macintosh
+
+A. Sivaramakrishnan, C.D. Koresko, R.B. Makidon, T. Berkefeld, and M.J. Kuchner
+
+High dynamic range imaging using a deformable mirror for space coronagraphy
+
+Optimization and Performance of Adaptive Optics for Imaging Extrasolar Planets
+
+Ground-based imaging of extrasolar planets using adaptive optics
+
+On the feasibility of detecting extrasolar planets by reflected starlight using the Hubble Space Telescope
+
+Simplified solution of diffraction from a Lyot system
+
+The study of the solar corona and prominences without eclipses
+
+?tude de la couronne solaire en dehors des ?clipses
+
+A stellar coronograph for the COME-ON-PLUS adaptive optics system .1. Description and performance
+
+J.L. Beuzit, D. Mouillet, A.M. Lagrange, J. Paufique
+
+Using Notch-Filter Masks for High-Contrast Imaging of Extrasolar Planets
+
+J.H. Debes, J. Ge, M.J. Kuchner, and M. Rogosky
+
+Notch filter masks: practical image masks for planet-finding coronagraphs
+
+A coronagraph with a band-limited mask for finding terrestrial planets
+
+First high-contrast imaging using a Gaussian aperture pupil mask
+
+Apodized Pupil Lyot Coronagraphs for Arbitrary Telescope Apertures
+
+Radon approach to shaped and apodized apertures for imaging exoplanets
+
+Principle of an Achromatic Prolate Apodized Lyot Coronagraph
+
+Calculation of optimized apodizers for a Terrestrial Planet Finder coronagraphic telescope
+
+Extrasolar Planet Finding via Optimal Apodized and Shaped Pupil Coronagraphs
+
+N.J. Kasdin, R.J. Vanderbei, D.N. Spergel, and M.G. Littman
+
+Total coronagraphic extinction of rectangular apertures using linear prolate apodizations
+
+Interferometric apodization of rectangular apertures - Application to stellar coronagraphy
+
+Direct imaging of nonsolar planets with infrared telescopes using apodized coronagraphs
+
+S.M. Watson, J.P. Mills, S.L. Gaiser, D.J. Diner
+
+Project Orion: A Design Study for Detecting Extrasolar Planets
+
+Four quadrant phase mask K-band coronagraphy of NGC 1068 with NAOS-CONICA at VLT
+
+D. Gratadour, D. Rouan, A. Boccaletti, P. Riaud, Y. Cl?net
+
+The Four-Quadrant Phase Mask Coronagraph. IV. First Light at the Very Large Telescope
+
+A. Boccaletti, P. Riaud, P. Baudoz, J. Baudrand, D. Rouan, D. Gratadour, F. Lacombe, A.-M. Lagrange,
+
+The four-quadrant phase mask coronagraph. III. Laboratory performance
+
+P. Riaud, A. Boccaletti, J. Baudrand, and D. Rouan
+
+D. Rouan, P. Riaud, A. Boccaletti, Y. Clenet, and A. Labeyrie
+
+The nulling stellar coronagraph: laboratory tests and performance evaluation
+
+O. Guyon, C. Roddier, J.E. Graves, F. Roddier, S. Cuevas, C. Espejo, S. Gonzales,A. Martinez, G. Bisiacchi, V. Vuntesmeri
+
+Papers on Pupil Mapping and Phase-Induced Amplitude Apodization
+
+Pupil Mapping in Two Dimensions for High-Contrast Imaging
+
+Laboratory Demonstration and Numerical Simulations of the Phase-Induced Amplitude Apodization
+
+R. Galicher, O. Guyon, M. Otsubo, H. Suto, S. Ridgway
+
+Exoplanet Imaging with a Phase-induced Amplitude Apodization Coronagraph. I. Principle
+
+O. Guyon, E.A. Pluzhnik, R. Galicher, F. Martinache, S.T. Ridgway, R.A. Woodruff
+
+Phase-induced amplitude apodization of telescope pupils for extrasolar terrestrial planet imaging
+
+Stellar Coronagraphy: Study and Test of a Hybrid Interfero-Coronagraph
+
+Limitation of the Pupil Replication Technique in the Presence of Instrumental Defects
+
+Stellar coronagraphy with a redundant array of telescopes in space: The multiple mask coronagraph
+
+On-sky Observations with an Achromatic Hybrid Phase Knife Coronagraph in the Visible
+
+L. Abe, M. Beaulieu, F. Vakili, J. Gay, J.-P. Rivet, S. Derveaux and A. Domiciano
+
+L. Abe, A. Domiciano de Souza Jr., F. Vakili, and J. Gay
+
+Achromatic interfero-coronography: II. Effective performance on the sky
+
+Achromatic interfero-coronography: I. Formalism and theoretical capabilities for ground-based observations
+
+, Série II b, Astronomical techniques, 51-56 (1997)
+
+, Série II b, Astronomical Techniques, 265-271 (1996).
+
+Discover More Topics From NASA

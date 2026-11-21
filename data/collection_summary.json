@@ -1,0 +1,17 @@
+{
+  "target": 150,
+  "collected": 150,
+  "category_counts": {
+    "missions": 60,
+    "destinations": 30,
+    "discoveries": 25,
+    "spacecraft": 20,
+    "education": 15
+  },
+  "total_words": 90083,
+  "unique_urls": 150,
+  "unique_content_hashes": 150,
+  "failed_requests": 0,
+  "rights_review_flags": 0,
+  "complete": true
+}

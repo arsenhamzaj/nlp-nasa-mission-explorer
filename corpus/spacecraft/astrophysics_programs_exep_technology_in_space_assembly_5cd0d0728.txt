@@ -1,0 +1,65 @@
+Our Vision: Enable NASA to realize the capabilities of assembling and servicing future spacecraft in space to solve the deepest scientific mysteries of the Cosmos.
+
+Welcome to the NASA Exoplanet Exploration Program's in-Space Servicing & Assembly (iSSA) website. We are actively exploring the benefits of assembling future large telescopes in space rather than autonomously deploying them. One day NASA will want to launch a telescope or interferometer whose size and/or mass exceeds the launch capability of our largest rockets. Additionally, the deployment schemes may be very complicated and perhaps carry too much risk of something going wrong. In those cases, assembling these structures in space will be the enabling capability. Today, the largest telescope aperture that can be autonomously deployed is 6.5 m, to be demonstrated by NASA's James Webb Space Telescope.
+
+But will in-space assembly be a reality in 10 years or 40 years? We don’t yet know.
+
+At what telescope aperture (or cost) would it be less expensive to assemble the telescope in space rather than deploy autonomously?
+
+What risks does iSSA mitigate compared to autonomous deployment? What risks are increased?
+
+How would a large telescope (> 15 m diameter) be assembled in space? And what would that cost?
+
+In what orbit would that assembly be conducted?
+
+What technologies are required to enable such an assembly? What is the state-of-art and what are the technology gaps?
+
+What technology demonstrations would help advance the technology?
+
+What is the optimal balance between astronauts and robots in assembling large telescopes in space?
+
+How will future large telescopes be serviced to extend their lives and upgrade their payload instruments?
+
+Harley Thronson (GSFC) et al. proceedings: Future Capabilities in Servicing and Assembly: Opportunities for Future Major Astrophysics Missions
+
+Harley Thronson (GSFC) talk: Building the Future: In-Space Assembled Telescopes, Future Assembly & Servicing Space Telescopes (FASST) Status Report
+
+Harley Thronson (GSFC) talk: Priority Science Goals Enabled by In-Space Assembled Telescopes
+
+"Achieving Future Major Astronomical Goals in Space: Promises and Challenges of Servicing and In-Space Assembly of Very Large Apertures." Harley Thronson (NASA/GSFC)
+
+"Servicing and Assembly: Enabling the Most Ambitious Future Space Observatories" Ron S. Polidan (PSST)
+
+" In-space assembly application and technology for NASA's future science observatory and platform mission" Lynn Bowman (NASA/LaRC)
+
+"In-Space Assembly of Large Telescopes for Exoplanet Imaging and Characterization" Nicholas Siegler , NASA/JPL
+
+"Servicing Large Space Telescopes with the Deep Space Gateway" Bradley Peterson, OSU
+
+"Starshade Assembly Enabled by the Deep Space Gateway Architecture" John Grunsfeld, NASA (retired)
+
+"Findings and Observations from the November 2017 NASA in-Space Servicing and Assembly Technical Interchange Meeting" Nicholas Siegler , NASA/JPL , Bradley Peterson, OSU & STScI , Harley Thronson , NASA/GSFC
+
+"Humanity's Biggest Machines Will Be Built in Space" Popular Mechanics Feb 16, 2018
+
+"Scientists and engineers push for servicing and assembly of future space observatories" Space News Jan 10, 2018
+
+231st American Astronomical Society Splinter Session: Astronomers, Astronauts and Robots: Enabling the Most Ambitious Future Space Observatories
+
+Ron Polidan: In-space Servicing and Assembly of Extremely Large Telescopes: Introduction and Overview
+
+John Grunsfeld: The Current State of Assembly and Servicing of Space Observatories
+
+NASA in-Space Assembled Telescope (iSAT) Study
+
+In-Space Servicing and AssemblyTechnical Interchange Meeting Nov 1-3, 2017
+
+The Case for In-Space Assembly of Telescopes toAdvance Exoplanet Science
+
+A Whitepaper Submitted to the National Academies Exoplanet Science Strategy
+
+Future Assembly and Servicing Study Team (FASST)
+
+Nicholas Siegler NASA/ExEP * Harley Thronson NASA/GSFC (retired) Lynn Bowman NASA/LaRC Matthew Greenhouse NASA/GSFC John Grunsfeld retired NASA Sharon Jeffries NASA/LaRC Ron Polidan PSST Consulting Rudra Mukherjee NASA/JPL Howard MacEwen Reviresco LLC Bradley Peterson OSU/STScI
+
+Discover More Topics From NASA

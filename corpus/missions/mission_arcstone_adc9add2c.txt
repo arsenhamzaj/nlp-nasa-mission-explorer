@@ -1,0 +1,33 @@
+NASA's Arcstone instrument will be the first mission exclusively dedicated to measuring moonlight, or lunar reflectance, from space as a way to calibrate and improve science data collected by Earth-viewing, in-orbit instruments.
+
+To view this video please enable JavaScript, and consider upgrading to a web browser that supports HTML5 video
+
+NASA Tech to Use Moonlight to Enhance Measurements from Space
+
+Editor’s note: NASA’s Arcstone lunar calibration instrument lifted off aboard the Transporter-14 rideshare mission with SpaceX via launch integrator Maverick Space Systems from Vandenberg Space…
+
+High Accuracy. In-Orbit Calibration Reference. Lunar Reflectance.
+
+One of the most challenging tasks in remote sensing from space is achieving instrument calibration accuracy on-orbit.
+
+The Moon is considered to be an excellent exoatmospheric calibration source. In fact, SeaWiFS, launched in the late 1990’s, was the first spaceborne sensor to make full use of Moon imaging for on-orbit radiometric performance. Unfortunately, the current accuracy of the Moon as an absolute reference is limited to 5 – 10%, meaning that the inadequate accuracy of absolute lunar irradiance values causes mission operators to cite the risk of lunar maneuvers as exceeding the benefits of using the Moon as a reference. Arcstone is a mission concept that provides a solution to this challenge. An orbiting spectrometer flying on a small satellite in low Earth orbit (LEO) will provide lunar spectral reflectance with accuracy sufficient to establish an SI-traceable absolute lunar calibration standard for past, current, and future Earth viewing sensors and constellation systems. Arcstone will leverage existing NASA assets by using the Total and Spectral Irradiance Sensor (TSIS) observations – accurate Spectral Solar Irradiance (SSI) – for SI-traceable and spectral calibration of the Arcstone instrument on orbit.
+
+Spectral measurements of lunar and solar irradiance are required to retrieve reflectance of the Moon with a spectral range of 350 nm to 2300 nm and a spectral sampling of 4 nm.
+
+The Arcstone mission’s goal is to achieve < 1.0% (k = 2) absolute accuracy for spectral lunar reflectance. Daily observations over 3 years are needed to cover minimum required libration space.
+
+Establishing International Standards and Improving Performance
+
+Arcstone establishes international standards and improves the performance of past, current and future space sensors.
+
+- Collaborating with the Global Space-based Inter-Calibration System (GSICS) community, the Arcstone mission will provide the data necessary to establish the international standard for absolute lunar calibration. - Improving the performance and impact of past (SeaWiFS), current (Moderate Resolution Imaging Spectroradiometer (MODIS), Visible Infrared Imaging Radiometer Suite (VIIRS), and future Decadal Survey missions – Plankton, Aerosol, Cloud, ocean Ecosystem (PACE), Calibration Absolute Radiance and Refractivity Earth Observatory (CLARREO), and the Advanced Composition Explorer (ACE). Here you can find a list of instruments with lunar observation capabilities from the 2014 GSICS Lunar Calibration Workshop.
+
+Discover More Topics From NASA
+
+The Moon does not make its own light. "Moonlight” is reflected sunlight. At any moment, it's daytime on one half…
+
+This page showcases our resources for those interested in learning more about Earth's Moon.
+
+Space Weather Program – Implementation Office
+
+The Space Weather Program Office (SWxPO) implements and coordinates comprehensive program management to support NASA Headquarters' space weather initiatives.

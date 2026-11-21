@@ -1,0 +1,99 @@
+NASA Astrophysics Documents - A repository of key documents and American Astronomical Society presentations.
+
+2020 Decadal Survey Planning and Mission concept study reports
+
+Habitable Worlds Observatory (HWO) Technology Roadmapping Activities
+
+Coronagraph Technology Roadmap Working Group Final Report (September 2024)
+
+Coronagraph Design Survey Quad Chart Template (June 2023)
+
+ExEP Technology Colloquium Series talk (May 20,2024) slides and recording .
+
+SPIE paper Belikov et al (2023) Coronagraph Design Survey for Future Exoplanet Direct Imaging Space Missions: Interim Update
+
+SPIE paper Belikov et al (2024) Coronagraph Design Survey for Future Exoplanet Direct Imaging Space Missions
+
+A First Cut at Deformable Mirror Performance Goals (May 18, 2024)
+
+Deformable Mirror Technology Roadmap Final Report (May 21, 2024) - redacted version
+
+ExEP Standard Definitions and Evaluation Team
+
+ExSDET Charter - The Exoplanet Standard Definitions and Evaluation Team charter for the 2020 Astrophysics Decadal Survey.
+
+The Standard Definitions and Evaluation Team Final Report
+
+Prior version of ExEP Program Science Documents
+
+For current science documents, see the Exoplanet Program Science page.
+
+Science Gap List: 2025 (PDF) | 2023 (PDF) | (2022) PDF
+
+First sub-picometer wavefront control demonstration using a 20-bit DM controller and the Zernike wavefront sensor at HCIT (2023)
+
+Progress in Technology for Exoplanet Missions: Exoplanet Exploration Program Technology Plan Appendix (2023)
+
+Completeness of Precision Radial Velocity Surveys of Nearby Stars for Planetary Companions (2014)
+
+Quick Studies of science capabilities of exoplanet imaging missions (2014)
+
+Study on Applications of Large Space Optics (SALSO, 2013)
+
+New Worlds, New Horizons in Astronomy and Astrophysics (2010)
+
+Exoplanet Program Analysis Group (ExoPAG)
+
+Large Binocular Telescope Interferometer (LBTI) HOSTS Publications
+
+Ertel et al. 2020 "The HOSTS Survey for Exozodiacal Dust: Observational Results from the Complete Survey"
+
+Ertel et al. 2018b "The HOSTS survey for exo-zodiacal dust: preliminary results and future prospects"
+
+Ertel et al. 2018a: "The HOSTS Survey—Exozodiacal Dust Measurements for 30 Stars"
+
+Danchi et al. 2016: "Enabling the direct detection of earth-sized exoplanets with the LBTI HOSTS project: a progress report"
+
+Hinz et al. 2016: "Overview of LBTI: a multipurpose facility for high spatial resolution observations"
+
+Defrere et al. 2016 "Nulling Data Reduction and On-sky Performance of the Large Binocular Telescope Interferometer"
+
+Target Selection for the LBTI Exozodi Key Science Program (2015)
+
+Exo-zodi modelling for the Large Binocular Telescope Interferometer (2015)
+
+Technology Development for Exoplanet Missions (TDEM)
+
+Coronagraph and Starshade Masks, Stops, and Pinhole Files
+
+Fabrication and Assessment of Petal Edge Accuracy and Defects (2019)
+
+Roman (WFIRST) Coronagraph Technology Reports
+
+Coronagraph Milestone 7 Final Report | Low Noise Detector
+
+Coronagraph Milestone 8/9 TAC Report | PIAACMC contrast demonstration | PIAACMC Polarization
+
+Coronagraph Milestone 9 TAC Report (Second Review) | Dynamic Contrast Demonstration Status Update | Occulting Mask Coronagraph Dynamic Broadband Demonstration
+
+Astrophysics Strategic Mission Concept Study Reports (2009)
+
+New Worlds Observer: Webster Cash (Univ. Colorado, PI)
+
+TPF-C Study Reports and Documents
+
+ASTRO2010 White Paper: Technologies for Direct Optical Imaging of Exoplanet (2009)
+
+TPF-I Study Reports and Documents
+
+The Search for Alien Earths
+
+How Coronagraphs Find Hidden Planets
+
+How do coronagraphs find exoplanets? Find out in this animation narrated by Dr. Nick Siegler, Technology Manager of the NASA Exoplanet Exploration Program. Several versions are available.
+
+Recent Papers on Exoplanet Instruments, Mission Concepts, and Studies
+
+SAO/NASA Astrophysics Data System - ADS is a valuable source for published papers on Exoplanet science, Instruments, and Mission Concepts. To search by topic, enter one or more terms, like the following, into the keyword box: starshade, coronagraph, "debris disk”, exoplanet. ArXiv.org (astro-ph) - Many of the most recent preprints are available from arXiv. Use the ‘Advanced search’ to narrow your search with more than one criterion.
+
+Discover More Topics From NASA
