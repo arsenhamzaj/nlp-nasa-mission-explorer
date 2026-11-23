@@ -24,21 +24,14 @@ The corpus contains 90,083 words. All documents are saved as UTF-8 text files in
 
 The `data/corpus_metadata.csv` file contains document titles, categories, source URLs, and other metadata.
 
-### NLP Preprocessing
 
-We created a Jupyter notebook to apply and demonstrate different NLP preprocessing techniques:
+### Selected Preprocessing Techniques
 
-- Text cleaning and lowercasing
-- Word tokenization using Python, NLTK, and spaCy
-- Sentence segmentation
-- Word frequencies, bigrams, and trigrams
-- Stopword removal
-- Stemming and lemmatization
-- Part-of-speech tagging
-- Named entity recognition
+We explored and compared several NLP techniques, including different tokenizers, sentence segmentation, stemming, lemmatization, POS tagging, named entity recognition, n-grams, BERT WordPiece tokenization, and Zipf's Law.
 
-The notebook also applies the selected preprocessing pipeline to all 150 documents. The processed versions are saved separately under `data/processed/` when the notebook runs.
+For our final preprocessing pipeline, we selected text cleaning, tokenization, POS tagging, stopword and punctuation filtering, lowercasing, and lemmatization. These techniques help normalize NASA documents and prepare them for future keyword-based information retrieval.
 
+The selected pipeline was applied to all 150 NASA documents. The other techniques were used for analysis and comparison rather than included in the final processing pipeline.
 ## Repository Structure
 
 - `corpus/` — Original NASA documents
