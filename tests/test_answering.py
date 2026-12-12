@@ -49,6 +49,7 @@ class AnsweringTests(unittest.TestCase):
     def test_irrelevant_questions_and_future_years_abstain(self):
         questions = (
             "Who won the FIFA World Cup?",
+            "Who won the World Cup?",
             "What is my password?",
             "What happened on Ceres in 2099?",
         )

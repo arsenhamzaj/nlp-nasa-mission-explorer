@@ -35,8 +35,29 @@ def evidence_is_plausible(query: str, hits: list[dict]) -> bool:
     # A question with more specific terms needs more of them supported.
     required = max(1, (len(keywords) + 1) // 2)
     year_tokens = {t for t in keywords if re.fullmatch(r"(?:19|20|21)\d{2}", t)}
+    # Require distinctive literal anchors such as JWST, NASA, ESA, and FIFA.
+    # A shared generic word like "world" is not evidence about the World Cup.
+    acronyms = {term for term in re.findall(r"\b[A-Z][A-Z0-9]{1,}\b", query)}
+    named_phrases = [
+        re.sub(r"[-\s]+", r"[-\s]+", re.escape(phrase))
+        for phrase in re.findall(
+            r"\b(?:[A-Z][a-z]+|[A-Z]{2,})(?:\s+(?:[A-Z][a-z]+|[A-Z]{2,})){1,}\b",
+            query,
+        )
+    ]
     for hit in hits[:5]:
-        source_terms = set(lexical_tokens(hit["title"] + " " + hit["text"]))
+        source_text = hit["title"] + " " + hit["text"]
+        source_terms = set(lexical_tokens(source_text))
+        if not all(
+            re.search(r"\b" + re.escape(term) + r"\b", source_text, flags=re.I)
+            for term in acronyms
+        ):
+            continue
+        if not all(
+            re.search(pattern, source_text, flags=re.I)
+            for pattern in named_phrases
+        ):
+            continue
         if (len(keywords & source_terms) >= required
                 and year_tokens.issubset(source_terms)):
             return True

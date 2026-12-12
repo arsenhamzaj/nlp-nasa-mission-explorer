@@ -120,7 +120,8 @@ for column, example in zip(cols, examples):
         if st.button(example, use_container_width=True):
             suggestion = example
 
-question = suggestion or st.chat_input("Ask a NASA question...", max_chars=600)
+typed_question = st.chat_input("Ask a NASA question...", max_chars=600)
+question = suggestion or typed_question
 if question:
     st.session_state.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):

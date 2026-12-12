@@ -19,6 +19,7 @@ class StreamlitApplicationTests(unittest.TestCase):
         response = at.session_state["messages"][-1]
         self.assertIn("couldn't find sufficiently relevant", response["content"])
         self.assertFalse(response["sources"])
+        self.assertNotIn("These are relevant excerpts", response["content"])
 
     def test_example_question_button_and_clear_chat(self):
         script = Path(__file__).resolve().parents[1] / "app.py"
