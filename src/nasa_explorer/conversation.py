@@ -90,6 +90,21 @@ def resolve_question(question: str, previous_messages: list[dict]) -> QueryResol
 
     if not REFERENCE.search(question):
         return QueryResolution(query=question)
+
+    # "NASA did its first mission" explicitly names the possessor. It is not
+    # a dangling "its" that needs a prior assistant message.
+    tokens = set(lexical_tokens(question))
+    if (
+        "nasa" in tokens
+        and "its" in tokens
+        and "it" not in tokens
+        and not re.search(
+            r"\b(?:this|that)\s+(?:spacecraft|mission|telescope|rover)\b",
+            question,
+            re.IGNORECASE,
+        )
+    ):
+        return QueryResolution(query=question)
     if not previous_answer or not prior_user:
         return QueryResolution(
             query=question,

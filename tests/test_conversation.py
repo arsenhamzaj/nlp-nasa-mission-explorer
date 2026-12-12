@@ -33,6 +33,15 @@ class ConversationTests(unittest.TestCase):
         result = resolve_question("What is its orbit?", history())
         self.assertEqual(result.query, "What is Hubble Space Telescope's orbit?")
 
+    def test_explicit_nasa_possessive_needs_no_previous_turn(self):
+        for question in (
+            "when did nasa do its first mission",
+            "when did nasa do its first research",
+            "when is nasa doing its second research study",
+        ):
+            self.assertEqual(resolve_question(question, []).query, question)
+            self.assertFalse(resolve_question(question, []).clarification)
+
     def test_missing_context_requests_subject(self):
         result = resolve_question("When was it launched?", [])
         self.assertIn("Please include its name", result.clarification)
