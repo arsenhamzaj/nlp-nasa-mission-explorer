@@ -20,6 +20,82 @@ QUESTION_TERMS = frozenset({
 })
 
 
+# This deliberately errs on the side of declining to answer when the corpus
+# lacks a date connected to the event. Date regexes are not factual validators.
+WHEN_QUESTION = re.compile(r"^\s*when\b|\bwhat (?:year|date)\b", re.IGNORECASE)
+DATE_CUE = re.compile(
+    r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+    r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|"
+    r"Dec(?:ember)?)\s+\d{1,2},?\s+(?:18|19|20)\d{2}\b"
+    r"|\b(?:18|19|20)\d{2}\b",
+    re.IGNORECASE,
+)
+FIRST_MISSION = re.compile(r"\bfirst\b.*\bmission\b|\bmission\b.*\bfirst\b", re.I)
+FIRST_SPACECRAFT_MISSION = re.compile(
+    r"\bfirst\b(?:\W+\w+){0,4}\W+\b(?:mission|spacecraft|launch)\b",
+    re.IGNORECASE,
+)
+
+
+def _sentences(text: str) -> list[str]:
+    return [
+        sentence.strip()
+        for sentence in re.split(
+            r'(?<=[.!?])\s+(?=[A-Z0-9"“(])',
+            text.replace("\n", " "),
+        )
+        if sentence.strip()
+    ]
+
+
+def _date_answer_sentence(query: str, hit: dict) -> str | None:
+    """Find a date *within* a sentence about the requested event.
+
+    For a NASA-first-mission question we additionally require an explicit
+    first-mission/first-spacecraft claim, not a date about any NASA mission.
+    """
+    query_terms = set(lexical_tokens(query)) - QUESTION_TERMS
+    is_first_mission = bool(
+        "nasa" in lexical_tokens(query)
+        and "first" in query_terms
+        and "mission" in query_terms
+    )
+    # Generic words provide little evidence for whether a dated event is
+    # the event asked about. Distinctive mission names are more useful.
+    anchors = query_terms - {"nasa", "first", "mission", "its", "do", "launch", "launched"}
+    for sentence in _sentences(hit["text"]):
+        if not DATE_CUE.search(sentence):
+            continue
+        if is_first_mission:
+            if not FIRST_SPACECRAFT_MISSION.search(sentence):
+                continue
+            if not re.search(r"\bNASA\b", sentence, flags=re.I):
+                continue
+        elif anchors:
+            terms = set(lexical_tokens(sentence + " " + hit["title"]))
+            if not (anchors & terms):
+                continue
+        else:
+            # Without a specific target, an arbitrary date is not enough.
+            continue
+        return sentence
+    return None
+
+
+def answer_bearing_hits(query: str, hits: list[dict]) -> list[dict]:
+    """Return only passages that can support the requested answer type."""
+    if not WHEN_QUESTION.search(query):
+        return hits
+    dated: list[dict] = []
+    for hit in hits:
+        sentence = _date_answer_sentence(query, hit)
+        if sentence:
+            # Keep exact source and original text for citations/generation, while
+            # providing an explicit, source-quoted answer sentence for display.
+            dated.append({**hit, "answer_sentence": sentence})
+    return dated
+
+
 def evidence_is_plausible(query: str, hits: list[dict]) -> bool:
     """Conservative lexical safeguard before presenting factual answers.
 
@@ -27,6 +103,7 @@ def evidence_is_plausible(query: str, hits: list[dict]) -> bool:
     it may reject correct paraphrases or accept coincidental word matches.
     Never use a semantic similarity score as an uncalibrated truth threshold.
     """
+    hits = answer_bearing_hits(query, hits)
     if not hits:
         return False
     keywords = set(lexical_tokens(query)) - QUESTION_TERMS
@@ -113,7 +190,7 @@ def build_evidence(query: str, hits: list[dict], limit: int = 4) -> list[dict]:
             "passage_id": passage_id,
             "title": hit["title"],
             "source_url": url,
-            "excerpt": _best_excerpt(query, hit["text"]),
+            "excerpt": hit.get("answer_sentence") or _best_excerpt(query, hit["text"]),
             "text": hit["text"],
         })
     return sources
@@ -121,13 +198,20 @@ def build_evidence(query: str, hits: list[dict], limit: int = 4) -> list[dict]:
 
 def evidence_only_answer(query: str, hits: list[dict]) -> dict:
     """Offline evidence view: do not mistake related text for a verified answer."""
-    sources = build_evidence(query, hits) if evidence_is_plausible(query, hits) else []
+    relevant_hits = answer_bearing_hits(query, hits)
+    sources = build_evidence(query, relevant_hits, limit=1 if WHEN_QUESTION.search(query) else 4) if evidence_is_plausible(query, relevant_hits) else []
     if not sources:
         return {
             "answer": "I couldn't find sufficiently relevant NASA passages to answer reliably. "
                       "Try another question, or consult the original NASA Science website.",
             "sources": [],
             "mode": "insufficient-evidence",
+        }
+    if WHEN_QUESTION.search(query):
+        return {
+            "answer": f"According to NASA: {sources[0]['excerpt']} [1]",
+            "sources": sources,
+            "mode": "extractive-answer",
         }
     numbered = "\n\n".join(
         f"[{source['reference']}] {source['excerpt']}"
@@ -152,7 +236,7 @@ def generate_grounded_answer(
     """Ask an LLM to answer solely from selected evidence; never promise certainty."""
     if not evidence_is_plausible(question, hits):
         return evidence_only_answer(question, [])
-    sources = build_evidence(question, hits)
+    sources = build_evidence(question, answer_bearing_hits(question, hits))
 
     if client is None:
         try:

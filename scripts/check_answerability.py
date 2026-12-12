@@ -14,8 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from nasa_explorer.answering import evidence_only_answer
-from nasa_explorer.corpus import load_documents
-from nasa_explorer.preprocessing import build_passages
+from search_corpus import load_passages
 from nasa_explorer.retrieval import BM25Retriever
 
 
@@ -25,7 +24,7 @@ def read_cases(filename: str) -> list[dict]:
 
 
 def main() -> int:
-    passages = build_passages(load_documents(ROOT))
+    passages = load_passages(ROOT)
     search = BM25Retriever(passages)
     positives = read_cases("data/evaluation/dev_queries.jsonl")
     negatives = read_cases("data/evaluation/negative_queries.jsonl")

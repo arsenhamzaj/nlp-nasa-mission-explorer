@@ -11,13 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from nasa_explorer.corpus import load_documents
+from nasa_explorer.curated import load_curated_passages
 from nasa_explorer.preprocessing import build_passages
 from nasa_explorer.retrieval import BM25Retriever
 
 
 def load_passages(root: Path) -> list[dict]:
     """Regenerate from verified originals to avoid trusting stale index files."""
-    return build_passages(load_documents(root))
+    return build_passages(load_documents(root)) + load_curated_passages(root)
 
 
 def main() -> int:

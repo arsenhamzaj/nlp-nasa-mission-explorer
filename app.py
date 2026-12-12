@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from nasa_explorer.answering import evidence_only_answer, generate_grounded_answer
 from nasa_explorer.corpus import load_documents
+from nasa_explorer.curated import load_curated_passages
 from nasa_explorer.hybrid import HybridRetriever
 from nasa_explorer.preprocessing import build_passages
 from nasa_explorer.retrieval import BM25Retriever
@@ -30,7 +31,7 @@ st.set_page_config(
 def build_engine(method: str, model_name: str):
     """Build the selected retriever; cache models and vectors for the session."""
     documents = load_documents(ROOT)
-    passages = build_passages(documents)
+    passages = build_passages(documents) + load_curated_passages(ROOT)
     lexical = BM25Retriever(passages)
 
     if method == "BM25":
@@ -96,7 +97,10 @@ except Exception as exc:
     )
     st.stop()
 
-st.caption(f"{document_count} NASA documents · {passage_count} searchable passages · {method}")
+st.caption(
+    f"{document_count} collected NASA documents + reviewed source notes · "
+    f"{passage_count} searchable passages · {method}"
+)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []

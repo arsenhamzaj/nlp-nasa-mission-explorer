@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from nasa_explorer.corpus import audit_documents, load_documents
+from nasa_explorer.curated import load_curated_passages
 from nasa_explorer.preprocessing import KNOWN_FOOTER, build_passages
 
 
@@ -27,6 +28,7 @@ def main() -> int:
     passages = build_passages(documents, max_words=args.max_words)
     report["known_footer_trims_in_derived_index"] = sum(bool(KNOWN_FOOTER.search(doc.text)) for doc in documents)
     report["passage_count"] = len(passages)
+    report["curated_fact_passages"] = len(curated)
     report["passage_max_words"] = args.max_words
 
     output_dir = root / "data" / "derived"
@@ -38,7 +40,7 @@ def main() -> int:
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(f"Validated NASA documents: {len(documents)}")
-    print(f"Prepared original-text passages: {len(passages)}")
+    print(f"Prepared source-linked passages (including {len(curated)} curated): {len(passages)}")
     print(f"Quality review flags: {len(report['review_flags'])}")
     print(f"Known navigation footers trimmed in derived index: {report['known_footer_trims_in_derived_index']}")
     print(f"Saved derived files in: {output_dir}")

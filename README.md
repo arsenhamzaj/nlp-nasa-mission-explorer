@@ -168,3 +168,20 @@ This is a heuristic, not a trained answerability classifier; questions
 phrased using different vocabulary may be rejected. Source citations
 from AI-generated answers are checked for valid reference numbers,
 but citation presence alone **does not verify the factual claim**.
+
+## Verified NASA facts and dates (December 2026 improvement)
+
+The original 150-document NASA corpus is unchanged. NASA Mission Explorer now
+includes a small, separate `data/curated/verified_facts.jsonl` source-linked
+addition for topics missing from the original snapshot. Each note records
+its source URL and review date, and is clearly marked as curated.
+
+The first such entry covers Pioneer 1, NASA's first spacecraft mission,
+launched 11 October 1958, with a NASA Science link. The offline answerer now
+requires a sentence with an actual date linked to the event for `when` /
+`what year` questions. It displays that source sentence directly, or
+declines to answer if the retrieved passages do not substantiate the date.
+This deliberately conservative check is not a general-purpose QA guarantee.
+
+To update locally, stop Streamlit (Ctrl+C), run `git pull --ff-only origin main`,
+then relaunch the existing virtual environment; no dependencies are changed.

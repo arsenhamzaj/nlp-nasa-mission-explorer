@@ -34,6 +34,19 @@ class StreamlitApplicationTests(unittest.TestCase):
         clear[0].click().run(timeout=30)
         self.assertFalse(at.session_state["messages"])
 
+    def test_first_nasa_mission_provides_real_launch_date(self):
+        script = Path(__file__).resolve().parents[1] / "app.py"
+        at = AppTest.from_file(str(script), default_timeout=30).run()
+        at.chat_input[0].set_value("when did nasa do its first mission").run(timeout=30)
+        self.assertFalse(at.exception, str(list(at.exception)))
+        reply = at.session_state["messages"][-1]
+        self.assertIn("Pioneer 1", reply["content"])
+        self.assertIn("October 11, 1958", reply["content"])
+        self.assertEqual(
+            reply["sources"][0]["source_url"],
+            "https://science.nasa.gov/mission/pioneer-1-able-2/",
+        )
+
     def test_start_and_search_without_model_key(self):
         script = Path(__file__).resolve().parents[1] / "app.py"
         at = AppTest.from_file(str(script), default_timeout=30).run()

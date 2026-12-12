@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from nasa_explorer.answering import build_evidence, evidence_is_plausible, evidence_only_answer, generate_grounded_answer
+from nasa_explorer.answering import answer_bearing_hits, build_evidence, evidence_is_plausible, evidence_only_answer, generate_grounded_answer
 
 
 HITS = [{
@@ -78,6 +78,53 @@ class AnsweringTests(unittest.TestCase):
         invalid = [{**HITS[0], "source_url": "https://example.com/article"}]
         with self.assertRaisesRegex(ValueError, "non-NASA"):
             build_evidence("Ceres", invalid)
+
+    def test_when_question_rejects_unrelated_dated_passages(self):
+        unrelated = [{
+            **HITS[0],
+            "text": "NASA's Cassini mission was extended in April 2008. "
+                    "This was the mission's first extension.",
+        }]
+        question = "When did NASA do its first mission?"
+        self.assertEqual(answer_bearing_hits(question, unrelated), [])
+        self.assertEqual(
+            evidence_only_answer(question, unrelated)["mode"],
+            "insufficient-evidence",
+        )
+
+    def test_first_mission_extracts_answer_date_from_source(self):
+        fact = [{
+            **HITS[0],
+            "passage_id": "curated:first-mission",
+            "title": "NASA First Mission — Pioneer 1",
+            "source_url": "https://science.nasa.gov/mission/pioneer-1-able-2/",
+            "text": "NASA's first spacecraft mission was Pioneer 1, launched on October 11, 1958.",
+        }]
+        for question in (
+            "when did nasa do its first mission",
+            "When did NASA do its first mission?",
+        ):
+            with self.subTest(question=question):
+                reply = evidence_only_answer(question, fact)
+                self.assertEqual(reply["mode"], "extractive-answer")
+                self.assertIn("October 11, 1958", reply["answer"])
+                self.assertIn("Pioneer 1", reply["answer"])
+                self.assertEqual(len(reply["sources"]), 1)
+
+    def test_when_question_does_not_use_other_mission_date(self):
+        hits = [
+            {
+                **HITS[0],
+                "text": "The first exoplanet discovered in 1995 was 51 Pegasi b.",
+            },
+            {
+                **HITS[0],
+                "text": "NASA approved a mission extension in April 2008.",
+                "passage_id": "other:p2",
+            },
+        ]
+        reply = evidence_only_answer("when did nasa do its first mission", hits)
+        self.assertEqual(reply["mode"], "insufficient-evidence")
 
     def test_llm_receives_bounded_untrusted_passages(self):
         client = StubClient()
