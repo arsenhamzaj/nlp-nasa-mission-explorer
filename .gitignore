@@ -1,0 +1,16 @@
+# Python tools and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Generated reproducible derived data (original corpus is committed)
+data/derived/
+data/processed/
+data/preprocessing_summary.csv
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example

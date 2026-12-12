@@ -48,3 +48,32 @@ The next phase will focus on building the NASA Mission Explorer search and quest
 The goal is to retrieve relevant NASA documents based on user questions and use those sources to generate informative answers.
 
 The chatbot and search functionality have not been implemented in Phase 1.
+
+
+## Phase 2 — Validated, source-linked passage preparation
+
+The original Phase 1 notebook and its preprocessing results are preserved as a research record.
+For retrieval development, we use a separate conservative preparation module because
+aggressive stopword removal and lemmatization can damage NASA names, identifiers and meaning.
+
+The new process:
+- Verifies every article against the UTF-8 corpus metadata and its SHA-256 hash.
+- Flags possible webpage boilerplate and repeated titles for review; never deletes originals.
+- Preserves text, scientific terms and negation while preparing passages.
+- Attaches the document title, category and original NASA URL to every passage.
+- Produces reproducible JSON Lines passages and a quality report.
+
+Run from the repository root with Python 3.11 or later:
+
+```powershell
+python scripts/prepare_corpus.py --root .
+python -m unittest discover -s tests -v
+```
+
+Generated outputs (not committed) are `data/derived/passages.jsonl`
+and `data/derived/audit_report.json`.
+No network requests or model downloads are needed for this step.
+The passages are preparation data, not a search engine or chatbot.
+
+**Next milestone:** review flagged source text and build a BM25 retrieval baseline
+with test questions and source-linked results. NER remains experimental and optional.
