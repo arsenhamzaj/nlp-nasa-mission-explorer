@@ -220,3 +220,7 @@ The system checks that the phrase occurs in the cited article and uses
 additional guards for dates and numbered NASA research questions. If
 confidence is too low, it displays source passages instead. Model scores
 are not calibrated factual confidence, and results require human evaluation.
+
+## Safe NASA corpus expansion
+
+Additional NASA articles can be collected into a **review-only GitHub Actions artifact**, without modifying the original 150 or publishing unreviewed pages. Use Actions > Expand NASA corpus (review only); see `docs/CORPUS_EXPANSION.md`. The manual job targets 200, 250 or 300 total articles, validates integrity and produces an audit. Review the data and its rights flags before merging it. It does **not** run automatically.

@@ -1,0 +1,74 @@
+name: Expand NASA corpus (review only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      document_target:
+        description: "Total NASA Science documents, including existing 150"
+        type: choice
+        required: true
+        default: "200"
+        options:
+          - "200"
+          - "250"
+          - "300"
+
+permissions:
+  contents: read
+
+jobs:
+  collect-and-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install collection requirements
+        run: python -m pip install -r requirements.txt
+      - name: Collect NASA Science pages with robots.txt and pacing
+        continue-on-error: true
+        run: |
+          python scripts/collect_nasa_corpus.py \
+            --out . \
+            --target "${{ inputs.document_target }}" \
+            --delay 1.3 \
+            --max-candidates 1100 \
+            --max-sitemaps 90
+      - name: Validate collected documents and report quality
+        run: python scripts/prepare_corpus.py --root .
+      - name: Show review summary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          info = json.loads(Path("data/collection_summary.json").read_text())
+          audit = json.loads(Path("data/derived/audit_report.json").read_text())
+          print("Documents:", info["collected"])
+          print("Collection complete:", info["complete"])
+          print("Source categories:", info["category_counts"])
+          print("Rights flags:", info["rights_review_flags"])
+          print("Content review flags:", len(audit["review_flags"]))
+          PY
+      - name: Preserve candidate sources and review report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nasa-corpus-candidates-${{ inputs.document_target }}
+          retention-days: 7
+          path: |
+            corpus/
+            data/corpus_metadata.csv
+            data/collection_summary.json
+            data/collection_errors.json
+            data/derived/audit_report.json
+      - name: Require complete collection after preserving partial candidates
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          info = json.loads(Path("data/collection_summary.json").read_text())
+          if not info["complete"]:
+              raise SystemExit("Incomplete collection: inspect saved candidate artifact.")
+          print("Collection finished; human source and rights review is still required.")
+          PY
