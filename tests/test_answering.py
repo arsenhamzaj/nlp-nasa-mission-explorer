@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from nasa_explorer.answering import build_evidence, evidence_only_answer, generate_grounded_answer
+from nasa_explorer.answering import build_evidence, evidence_is_plausible, evidence_only_answer, generate_grounded_answer
 
 
 HITS = [{
@@ -46,6 +46,23 @@ class AnsweringTests(unittest.TestCase):
             "insufficient-evidence",
         )
 
+    def test_irrelevant_questions_and_future_years_abstain(self):
+        questions = (
+            "Who won the FIFA World Cup?",
+            "What is my password?",
+            "What happened on Ceres in 2099?",
+        )
+        for question in questions:
+            with self.subTest(question=question):
+                self.assertFalse(evidence_is_plausible(question, HITS))
+                reply = evidence_only_answer(question, HITS)
+                self.assertEqual(reply["mode"], "insufficient-evidence")
+                self.assertEqual(reply["sources"], [])
+
+    def test_relevant_questions_are_not_suppressed(self):
+        self.assertTrue(evidence_is_plausible("Who explored Ceres in 2015?", HITS))
+        self.assertTrue(evidence_is_plausible("Which dwarf planet did NASA explore?", HITS))
+
     def test_rejects_non_nasa_citations(self):
         invalid = [{**HITS[0], "source_url": "https://example.com/article"}]
         with self.assertRaisesRegex(ValueError, "non-NASA"):
@@ -61,6 +78,32 @@ class AnsweringTests(unittest.TestCase):
         self.assertEqual(call["model"], "test-model")
         self.assertIn("NASA PASSAGES", call["input"])
         self.assertIn("ONLY facts", call["instructions"])
+
+    def test_bad_model_citation_falls_back_to_real_evidence(self):
+        class BadClient:
+            def __init__(self):
+                class Responses:
+                    def create(self, **kwargs):
+                        class Result:
+                            output_text = "An invented fact with a bad citation [999]."
+                        return Result()
+                self.responses = Responses()
+        response = generate_grounded_answer("Who explored Ceres?", HITS, "fake", BadClient())
+        self.assertEqual(response["mode"], "evidence-only")
+        self.assertIn("did not provide valid", response["answer"])
+        self.assertEqual(response["sources"][0]["source_url"], HITS[0]["source_url"])
+
+    def test_uncited_model_text_falls_back_to_evidence(self):
+        class UncitedClient:
+            def __init__(self):
+                class Responses:
+                    def create(self, **kwargs):
+                        class Result:
+                            output_text = "Some uncited model response."
+                        return Result()
+                self.responses = Responses()
+        response = generate_grounded_answer("Who explored Ceres?", HITS, "fake", UncitedClient())
+        self.assertEqual(response["mode"], "evidence-only")
 
     def test_llm_not_called_without_passages(self):
         client = StubClient()

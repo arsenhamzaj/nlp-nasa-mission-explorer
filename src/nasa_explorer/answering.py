@@ -20,6 +20,29 @@ QUESTION_TERMS = frozenset({
 })
 
 
+def evidence_is_plausible(query: str, hits: list[dict]) -> bool:
+    """Conservative lexical safeguard before presenting factual answers.
+
+    This is only an overlap heuristic, NOT a learned answerability classifier:
+    it may reject correct paraphrases or accept coincidental word matches.
+    Never use a semantic similarity score as an uncalibrated truth threshold.
+    """
+    if not hits:
+        return False
+    keywords = set(lexical_tokens(query)) - QUESTION_TERMS
+    if not keywords:
+        return False
+    # A question with more specific terms needs more of them supported.
+    required = max(1, (len(keywords) + 1) // 2)
+    year_tokens = {t for t in keywords if re.fullmatch(r"(?:19|20|21)\d{2}", t)}
+    for hit in hits[:5]:
+        source_terms = set(lexical_tokens(hit["title"] + " " + hit["text"]))
+        if (len(keywords & source_terms) >= required
+                and year_tokens.issubset(source_terms)):
+            return True
+    return False
+
+
 def _best_excerpt(query: str, passage: str, max_chars: int = 540) -> str:
     """Select an intact relevant sentence; do not invent any words."""
     sentences = [
@@ -70,10 +93,10 @@ def build_evidence(query: str, hits: list[dict], limit: int = 4) -> list[dict]:
 
 def evidence_only_answer(query: str, hits: list[dict]) -> dict:
     """Offline evidence view: do not mistake related text for a verified answer."""
-    sources = build_evidence(query, hits)
+    sources = build_evidence(query, hits) if evidence_is_plausible(query, hits) else []
     if not sources:
         return {
-            "answer": "I couldn't find matching NASA passages in this collection. "
+            "answer": "I couldn't find sufficiently relevant NASA passages to answer reliably. "
                       "Try another question, or consult the original NASA Science website.",
             "sources": [],
             "mode": "insufficient-evidence",
@@ -99,9 +122,9 @@ def generate_grounded_answer(
     client=None,
 ) -> dict:
     """Ask an LLM to answer solely from selected evidence; never promise certainty."""
-    sources = build_evidence(question, hits)
-    if not sources:
+    if not evidence_is_plausible(question, hits):
         return evidence_only_answer(question, [])
+    sources = build_evidence(question, hits)
 
     if client is None:
         try:
@@ -136,4 +159,18 @@ def generate_grounded_answer(
     answer = (getattr(response, "output_text", "") or "").strip()
     if not answer:
         raise RuntimeError("The answer service returned no text")
+    citations = {int(ref) for ref in re.findall(r"\[(\d+)\]", answer)}
+    admitted_abstention = (
+        "do not contain enough information" in answer.casefold()
+        or "cannot answer" in answer.casefold()
+    )
+    if admitted_abstention:
+        return {"answer": answer, "sources": [], "mode": "insufficient-evidence"}
+    if not citations or any(ref < 1 or ref > len(sources) for ref in citations):
+        fallback = evidence_only_answer(question, hits)
+        fallback["answer"] = (
+            "The answer service did not provide valid NASA source citations. "
+            "Showing original passages instead.\n\n" + fallback["answer"]
+        )
+        return fallback
     return {"answer": answer, "sources": sources, "mode": "model-generated-unverified"}

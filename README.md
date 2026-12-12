@@ -148,3 +148,23 @@ relevance judgments, negative examples, and a BM25/semantic/hybrid comparison.
 The NER experiment remains separate from the working retrieval system.
 
 The original Phase 1 notebook, original NASA corpus and source metadata remain intact.
+
+## Usability checks and semantic compatibility
+
+The chat interface now includes example questions and a dark blue theme.
+The automated Streamlit tests exercise searching, insufficient-evidence
+behavior, source links, example questions and clearing the conversation.
+
+The embedding dependency must be **Sentence Transformers 5.x**, since
+`encode_query()` and `encode_document()` are used for retrieval.
+The `Real embedding model validation` GitHub Actions workflow attempts an
+actual MiniLM model download and compares BM25, semantic and hybrid on the
+24-question **provisional** development set. A model download or successful
+run is not a guarantee of reliable answer accuracy.
+
+For unrelated questions the answer layer uses a conservative lexical
+overlap check and may abstain, even if the retriever returns passages.
+This is a heuristic, not a trained answerability classifier; questions
+phrased using different vocabulary may be rejected. Source citations
+from AI-generated answers are checked for valid reference numbers,
+but citation presence alone **does not verify the factual claim**.

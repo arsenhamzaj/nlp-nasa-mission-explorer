@@ -60,8 +60,8 @@ def show_sources(sources: list[dict]) -> None:
 
 st.title("🛰️ NASA Mission Explorer")
 st.caption(
-    "Ask about NASA missions, destinations, discoveries and spacecraft. "
-    "Results are limited to our collected NASA Science articles."
+    "Explore NASA missions, planets, spacecraft and discoveries with original NASA sources. "
+    "Our knowledge base is a fixed snapshot, not live NASA news."
 )
 
 with st.sidebar:
@@ -107,7 +107,20 @@ for message in st.session_state.messages:
         if message["role"] == "assistant":
             show_sources(message.get("sources", []))
 
-question = st.chat_input("Ask a NASA question...", max_chars=600)
+st.markdown("**Try an example**")
+examples = [
+    "Which spacecraft explored Ceres?",
+    "Why is Pluto a dwarf planet?",
+    "What did Cassini study at Saturn?",
+]
+suggestion = None
+cols = st.columns(3)
+for column, example in zip(cols, examples):
+    with column:
+        if st.button(example, use_container_width=True):
+            suggestion = example
+
+question = suggestion or st.chat_input("Ask a NASA question...", max_chars=600)
 if question:
     st.session_state.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):
