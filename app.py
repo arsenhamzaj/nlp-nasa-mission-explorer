@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from nasa_explorer.answering import evidence_only_answer, generate_grounded_answer
 from nasa_explorer.corpus import load_documents
+from nasa_explorer.conversation import resolve_question
 from nasa_explorer.curated import load_curated_passages
 from nasa_explorer.history import (
     historical_research_order_answer,
@@ -140,28 +141,36 @@ if question:
     with st.chat_message("assistant"):
         try:
             previous_messages = st.session_state.messages[:-1]
-            if research_order(question) is not None:
+            resolved = resolve_question(question, previous_messages)
+            lookup_question = resolved.query
+            if resolved.clarification:
+                result = {
+                    "answer": resolved.clarification,
+                    "sources": [],
+                    "mode": "needs-clarification",
+                }
+            elif research_order(lookup_question) is not None:
                 result = historical_research_order_answer(
-                    question,
+                    lookup_question,
                     load_curated_passages(ROOT),
                     previous_messages=previous_messages,
                 )
-            elif is_referential_followup(question):
-                result = unresolved_reference_answer(question)
+            elif is_referential_followup(lookup_question):
+                result = unresolved_reference_answer(lookup_question)
             else:
                 hits = engine.search(
-                    question,
-                    top_k=15 if question.strip().lower().startswith("when ") else 5,
+                    lookup_question,
+                    top_k=15 if lookup_question.strip().lower().startswith("when ") else 5,
                 )
                 if answer_mode.startswith("AI-generated"):
                     if not os.environ.get("OPENAI_API_KEY"):
                         st.warning(
                             "OPENAI_API_KEY is not set. Showing NASA evidence excerpts instead."
                         )
-                        result = evidence_only_answer(question, hits)
+                        result = evidence_only_answer(lookup_question, hits)
                     else:
                         result = generate_grounded_answer(
-                            question,
+                            lookup_question,
                             hits,
                             model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
                         )
@@ -174,6 +183,8 @@ if question:
                 "sources": [],
                 "mode": "error",
             }
+        if "resolved" in locals() and resolved.note:
+            st.caption(resolved.note)
         st.markdown(result["answer"])
         show_sources(result["sources"])
         st.session_state.messages.append({

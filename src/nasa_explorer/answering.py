@@ -231,6 +231,7 @@ def build_evidence(query: str, hits: list[dict], limit: int = 4) -> list[dict]:
             "reference": len(sources) + 1,
             "passage_id": passage_id,
             "title": hit["title"],
+            "category": hit.get("category", ""),
             "source_url": url,
             "excerpt": hit.get("answer_sentence") or _best_excerpt(query, hit["text"]),
             "text": hit["text"],
