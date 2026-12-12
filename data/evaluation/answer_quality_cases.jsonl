@@ -1,0 +1,7 @@
+{"question":"when did nasa do its first mission","expected_mode":"extractive-answer","must_contain":"October 11, 1958","must_not_contain":"September 1991"}
+{"question":"when did nasa do its first research","expected_mode":"historical-context","must_contain":"October 1, 1958","must_not_contain":"September 1991"}
+{"question":"when is the second research by nasa made","expected_mode":"research-order-unverifiable","must_contain":"second research","must_not_contain":"May 26, 2022"}
+{"question":"when was nasa's third research project made","expected_mode":"research-order-unverifiable","must_contain":"third research","must_not_contain":"May 26, 2022"}
+{"question":"When did Hubble Space Telescope launch?","expected_mode":"extractive-answer","must_contain":"April 24, 1990","must_not_contain":"May 26, 2022"}
+{"question":"When did Artemis I launch?","expected_mode":"extractive-answer","must_contain":"November 16, 2022","must_not_contain":"September 1991"}
+{"question":"Who won the FIFA World Cup?","expected_mode":"insufficient-evidence","must_contain":"couldn't find sufficiently relevant","must_not_contain":"NASA's first"}

@@ -34,3 +34,5 @@ jobs:
         run: python -m unittest discover -s tests -p "test_streamlit_app.py" -v
       - name: Review positive and negative question behavior
         run: python scripts/check_answerability.py
+      - name: Check end-to-end answer-quality regressions
+        run: python scripts/evaluate_answer_quality.py
