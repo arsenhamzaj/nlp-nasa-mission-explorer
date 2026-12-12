@@ -82,8 +82,17 @@ def load_documents(root: Path, verify_hashes: bool = True) -> list[SourceDocumen
 
             data = path.read_bytes()
             digest = sha256(data).hexdigest()
-            if verify_hashes and digest != row["sha256"].strip():
-                raise ValueError(f"SHA-256 mismatch for {normalized_path}")
+            expected_digest = row["sha256"].strip()
+            if verify_hashes and digest != expected_digest:
+                # On Windows, Git with core.autocrlf=true may checkout a
+                # committed LF text file using CRLF. Only accept that exact
+                # newline-only transformation, not arbitrary changed content.
+                canonical_data = data.replace(b"\r\n", b"\n")
+                if (b"\r\n" not in data
+                        or sha256(canonical_data).hexdigest() != expected_digest):
+                    raise ValueError(f"SHA-256 mismatch for {normalized_path}")
+                data = canonical_data
+                digest = expected_digest
             original_text = data.decode("utf-8")
             if not original_text.strip():
                 raise ValueError(f"Empty NASA document: {normalized_path}")

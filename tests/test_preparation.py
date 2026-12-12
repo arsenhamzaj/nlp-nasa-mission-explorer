@@ -95,6 +95,38 @@ class PreparationTests(unittest.TestCase):
                 "NASA text without a known footer.",
             )
 
+    def test_windows_crlf_checkout_preserves_verified_source(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original = (
+                "Dawn explored Ceres.\n\n"
+                "NASA uses 3D tissue chips to study microgravity.\n"
+            )
+            self._repo(root, original)
+            path = root / "corpus/missions/mission.txt"
+            crlf_data = original.encode("utf-8").replace(b"\n", b"\r\n")
+            path.write_bytes(crlf_data)
+
+            documents = load_documents(root)
+            self.assertEqual(len(documents), 1)
+            self.assertEqual(documents[0].text, original)
+            self.assertEqual(
+                documents[0].sha256,
+                sha256(original.encode("utf-8")).hexdigest(),
+            )
+            # The loader normalizes in memory, never alters source files.
+            self.assertEqual(path.read_bytes(), crlf_data)
+
+    def test_windows_crlf_does_not_hide_content_tampering(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self._repo(root, "Dawn explored Ceres.\n")
+            path = root / "corpus/missions/mission.txt"
+            path.write_bytes(b"Dawn did not explore Ceres.\r\n")
+
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                load_documents(root)
+
     def test_hash_mismatch_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

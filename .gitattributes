@@ -1,0 +1,5 @@
+# Keep text corpus files in their canonical LF format across operating systems.
+# The loader also supports existing CRLF worktrees through verified normalization.
+corpus/*/*.txt text eol=lf
+data/corpus_metadata.csv text eol=lf
+data/collection_summary.json text eol=lf
