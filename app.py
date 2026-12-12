@@ -1,0 +1,142 @@
+"""NASA Mission Explorer: local BM25 search, optional semantic search and RAG."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import sys
+
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from nasa_explorer.answering import evidence_only_answer, generate_grounded_answer
+from nasa_explorer.corpus import load_documents
+from nasa_explorer.hybrid import HybridRetriever
+from nasa_explorer.preprocessing import build_passages
+from nasa_explorer.retrieval import BM25Retriever
+from nasa_explorer.semantic import DEFAULT_MODEL, SemanticRetriever
+
+
+st.set_page_config(
+    page_title="NASA Mission Explorer",
+    page_icon="🛰️",
+    layout="centered",
+)
+
+
+@st.cache_resource(show_spinner=False)
+def build_engine(method: str, model_name: str):
+    """Build the selected retriever; cache models and vectors for the session."""
+    documents = load_documents(ROOT)
+    passages = build_passages(documents)
+    lexical = BM25Retriever(passages)
+
+    if method == "BM25":
+        return lexical, len(documents), len(passages)
+
+    semantic = SemanticRetriever.from_pretrained(
+        passages,
+        model_name=model_name,
+        cache_path=ROOT / "data" / "derived" / "semantic_vectors.json",
+    )
+    if method == "Semantic":
+        return semantic, len(documents), len(passages)
+    return HybridRetriever(lexical, semantic), len(documents), len(passages)
+
+
+def show_sources(sources: list[dict]) -> None:
+    if not sources:
+        return
+    with st.expander(f"NASA source passages ({len(sources)})", expanded=True):
+        for source in sources:
+            st.markdown(
+                f"**[{source['reference']}] {source['title']}**  \n"
+                f"[Open original NASA article]({source['source_url']})"
+            )
+            st.caption(source["excerpt"])
+
+
+st.title("🛰️ NASA Mission Explorer")
+st.caption(
+    "Ask about NASA missions, destinations, discoveries and spacecraft. "
+    "Results are limited to our collected NASA Science articles."
+)
+
+with st.sidebar:
+    st.header("Search settings")
+    method = st.selectbox(
+        "Retrieval method",
+        ["BM25", "Semantic", "Hybrid"],
+        help="Semantic and Hybrid search download an embedding model on first use.",
+    )
+    model_name = st.text_input(
+        "Embedding model",
+        value=DEFAULT_MODEL,
+        disabled=(method == "BM25"),
+    )
+    answer_mode = st.radio(
+        "Response mode",
+        ["NASA evidence excerpts", "AI-generated answer (API key required)"],
+        help="Offline excerpts are not synthesized answers. Generated answers can contain mistakes.",
+    )
+    st.caption("The Phase 1 notebook and original NASA documents are unchanged.")
+    if st.button("Clear conversation"):
+        st.session_state.messages = []
+
+try:
+    with st.spinner("Preparing NASA passages and search index..."):
+        engine, document_count, passage_count = build_engine(method, model_name)
+except Exception as exc:
+    st.error(f"Could not load the search engine: {exc}")
+    st.info(
+        "BM25 mode works offline with the base dependencies. For semantic or "
+        "hybrid mode, install requirements-app.txt and download the model."
+    )
+    st.stop()
+
+st.caption(f"{document_count} NASA documents · {passage_count} searchable passages · {method}")
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+        if message["role"] == "assistant":
+            show_sources(message.get("sources", []))
+
+question = st.chat_input("Ask a NASA question...", max_chars=600)
+if question:
+    st.session_state.messages.append({"role": "user", "content": question})
+    with st.chat_message("user"):
+        st.markdown(question)
+
+    with st.chat_message("assistant"):
+        try:
+            hits = engine.search(question, top_k=5)
+            if answer_mode.startswith("AI-generated"):
+                if not os.environ.get("OPENAI_API_KEY"):
+                    st.warning("OPENAI_API_KEY is not set. Showing NASA evidence excerpts instead.")
+                    result = evidence_only_answer(question, hits)
+                else:
+                    result = generate_grounded_answer(
+                        question, hits, model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+                    )
+            else:
+                result = evidence_only_answer(question, hits)
+        except Exception as exc:
+            st.error(f"Search or answer generation failed: {exc}")
+            result = {
+                "answer": "I couldn't complete that request. Try the offline evidence mode.",
+                "sources": [],
+                "mode": "error",
+            }
+        st.markdown(result["answer"])
+        show_sources(result["sources"])
+        st.session_state.messages.append({
+            "role": "assistant",
+            "content": result["answer"],
+            "sources": result["sources"],
+        })
