@@ -149,6 +149,27 @@ class AnsweringTests(unittest.TestCase):
         reply = evidence_only_answer("when did nasa do its first mission", hits)
         self.assertEqual(reply["mode"], "insufficient-evidence")
 
+    def test_second_nasa_research_does_not_reuse_extended_mission_date(self):
+        unrelated = [{
+            **HITS[0],
+            "title": "Pluto Stories",
+            "source_url": "https://science.nasa.gov/dwarf-planets/pluto/stories/",
+            "text": (
+                "On May 26, 2022 NASA's New Horizons mission's "
+                "second extended mission proposal was approved."
+            ),
+        }]
+        for query in (
+            "when is the second research by nasa made",
+            "When was NASA's 2nd research project?",
+            "What was NASA's third research study?",
+        ):
+            with self.subTest(query=query):
+                from nasa_explorer.answering import research_order
+                self.assertIsNotNone(research_order(query))
+                self.assertEqual(evidence_only_answer(query, unrelated)["mode"],
+                                 "insufficient-evidence")
+
     def test_llm_receives_bounded_untrusted_passages(self):
         client = StubClient()
         answer = generate_grounded_answer("Who explored Ceres?", HITS, "test-model", client)

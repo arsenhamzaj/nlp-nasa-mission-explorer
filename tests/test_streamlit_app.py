@@ -99,6 +99,17 @@ class StreamlitApplicationTests(unittest.TestCase):
         self.assertIn("1958", reply["content"])
         self.assertEqual(len(reply["sources"]), 2)
 
+    def test_second_nasa_research_does_not_claim_new_horizons_date(self):
+        script = Path(__file__).resolve().parents[1] / "app.py"
+        at = AppTest.from_file(str(script), default_timeout=30).run()
+        at.chat_input[0].set_value("when is the second research by nasa made").run(timeout=30)
+        self.assertFalse(at.exception, str(list(at.exception)))
+        reply = at.session_state["messages"][-1]
+        self.assertEqual(len(reply["sources"]), 1)
+        self.assertIn("do not establish", reply["content"])
+        self.assertNotIn("May 26, 2022", reply["content"])
+        self.assertIn("second research", reply["content"])
+
     def test_start_and_search_without_model_key(self):
         script = Path(__file__).resolve().parents[1] / "app.py"
         at = AppTest.from_file(str(script), default_timeout=30).run()

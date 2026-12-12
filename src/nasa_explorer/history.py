@@ -103,3 +103,49 @@ def unresolved_reference_answer(question: str) -> dict:
         "sources": [],
         "mode": "needs-clarification",
     }
+
+def historical_research_order_answer(
+    question: str,
+    curated_passages: list[dict],
+    previous_messages: list[dict] | None = None,
+) -> dict:
+    """Treat any ordinal research request as unsupported chronology.
+
+    Research is a continuous activity with many parallel projects; a date
+    for one satellite or its 'second mission' is not evidence of NASA's
+    second research project.
+    """
+    from .answering import research_order
+
+    order = research_order(question)
+    if order is None:
+        raise ValueError("Not a numbered NASA research question")
+    if order == "first":
+        return historical_first_research_answer(
+            question,
+            curated_passages,
+            previous_messages=previous_messages,
+        )
+
+    history = next(
+        (p for p in curated_passages if p["passage_id"] == HISTORY_ID),
+        None,
+    )
+    sources = build_evidence(question, [history], limit=1) if history else []
+    answer = (
+        "The available NASA sources do not establish a chronological "
+        f"'{order} research project' or its date. NASA has conducted "
+        "many research projects in parallel and inherited earlier NACA "
+        "research when it began operations on October 1, 1958. "
+        + ("[1] " if sources else "")
+        + "The date of a spacecraft's second mission or mission extension "
+        "does not identify NASA's second research project. "
+        "To check a date, please name the particular research program, "
+        "study, or mission."
+    )
+    return {
+        "answer": answer,
+        "sources": sources,
+        "mode": "research-order-unverifiable",
+    }
+

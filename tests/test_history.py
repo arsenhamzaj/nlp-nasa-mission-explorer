@@ -57,6 +57,18 @@ class HistoricalQuestionTests(unittest.TestCase):
         self.assertIn("1958", result["answer"])
         self.assertEqual(len(result["sources"]), 2)
 
+    def test_second_research_does_not_reuse_pluto_date(self):
+        from nasa_explorer.history import historical_research_order_answer
+
+        result = historical_research_order_answer(
+            "when is the second research by nasa made",
+            self.notes,
+        )
+        self.assertEqual(result["mode"], "research-order-unverifiable")
+        self.assertIn("second research", result["answer"])
+        self.assertNotIn("May 26, 2022", result["answer"])
+        self.assertIn("1958", result["answer"])
+
     def test_unrelated_pronoun_followup_requests_event_name(self):
         self.assertTrue(is_referential_followup("Is this the discovery?"))
         result = unresolved_reference_answer("Is this the discovery?")

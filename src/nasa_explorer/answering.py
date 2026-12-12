@@ -38,17 +38,41 @@ FIRST_SPACECRAFT_MISSION = re.compile(
 )
 
 
-def is_first_research_query(query: str) -> bool:
-    """Identify NASA's earliest research rather than a specific first mission."""
+RESEARCH_ORDINALS = {
+    "first": "first", "1st": "first", "earliest": "first",
+    "second": "second", "2nd": "second",
+    "third": "third", "3rd": "third",
+    "fourth": "fourth", "4th": "fourth",
+    "fifth": "fifth", "5th": "fifth",
+    "sixth": "sixth", "6th": "sixth",
+    "seventh": "seventh", "7th": "seventh",
+    "eighth": "eighth", "8th": "eighth",
+    "ninth": "ninth", "9th": "ninth",
+    "tenth": "tenth", "10th": "tenth",
+}
+
+
+def research_order(query: str) -> str | None:
+    """Detect requests for an ordered NASA research project/study.
+
+    Ordinal numbers for a spacecraft's *specific* extended mission are
+    different; this guard applies only to NASA-wide research claims.
+    """
     words = set(lexical_tokens(query))
-    return (
-        "research" in words
-        and ("first" in words or "earliest" in words)
-        and (
-            "nasa" in words
-            or bool(re.search(r"\b(?:this|that|it)\b", query, re.I))
-        )
-    )
+    if not words.intersection({"research", "studies", "study", "project", "projects"}):
+        return None
+    if not (words.intersection({"nasa", "its", "it", "this", "that"})
+            or "nasa's" in words):
+        return None
+    for token in lexical_tokens(query):
+        if token in RESEARCH_ORDINALS:
+            return RESEARCH_ORDINALS[token]
+    return None
+
+
+def is_first_research_query(query: str) -> bool:
+    """Backwards-compatible first-research intent helper."""
+    return research_order(query) == "first"
 
 
 def _sentences(text: str) -> list[str]:
@@ -98,9 +122,9 @@ def _date_answer_sentence(query: str, hit: dict) -> str | None:
 
 def answer_bearing_hits(query: str, hits: list[dict]) -> list[dict]:
     """Return only passages that can support the requested answer type."""
-    if is_first_research_query(query):
-        # Dates from unrelated missions cannot establish an earliest
-        # research project; none is documented as such by this corpus.
+    if research_order(query) is not None:
+        # No authoritative numbered list of all NASA research projects.
+        # Never recycle unrelated dates or "second extended mission" labels.
         return []
     if not WHEN_QUESTION.search(query):
         return hits

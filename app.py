@@ -15,11 +15,11 @@ from nasa_explorer.answering import evidence_only_answer, generate_grounded_answ
 from nasa_explorer.corpus import load_documents
 from nasa_explorer.curated import load_curated_passages
 from nasa_explorer.history import (
-    historical_first_research_answer,
+    historical_research_order_answer,
     is_referential_followup,
     unresolved_reference_answer,
 )
-from nasa_explorer.answering import is_first_research_query
+from nasa_explorer.answering import research_order
 from nasa_explorer.hybrid import HybridRetriever
 from nasa_explorer.preprocessing import build_passages
 from nasa_explorer.retrieval import BM25Retriever
@@ -140,8 +140,8 @@ if question:
     with st.chat_message("assistant"):
         try:
             previous_messages = st.session_state.messages[:-1]
-            if is_first_research_query(question):
-                result = historical_first_research_answer(
+            if research_order(question) is not None:
+                result = historical_research_order_answer(
                     question,
                     load_curated_passages(ROOT),
                     previous_messages=previous_messages,
