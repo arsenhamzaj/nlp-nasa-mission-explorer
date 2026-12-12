@@ -39,7 +39,7 @@ def evidence_is_plausible(query: str, hits: list[dict]) -> bool:
     # A shared generic word like "world" is not evidence about the World Cup.
     acronyms = {term for term in re.findall(r"\b[A-Z][A-Z0-9]{1,}\b", query)}
     named_phrases = [
-        re.sub(r"[-\s]+", r"[-\s]+", re.escape(phrase))
+        r"[-\s]+".join(re.escape(part) for part in phrase.split())
         for phrase in re.findall(
             r"\b(?:[A-Z][a-z]+|[A-Z]{2,})(?:\s+(?:[A-Z][a-z]+|[A-Z]{2,})){1,}\b",
             query,
