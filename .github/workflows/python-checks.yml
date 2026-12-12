@@ -22,3 +22,5 @@ jobs:
         run: python scripts/search_corpus.py "Ceres Dawn spacecraft" --top 3
       - name: Run provisional seed-query evaluation
         run: python scripts/evaluate_retrieval.py --top 5
+      - name: Compile Python sources and Streamlit entry point
+        run: python -m compileall -q app.py src scripts

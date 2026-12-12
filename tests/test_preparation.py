@@ -12,7 +12,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from nasa_explorer.corpus import audit_documents, load_documents
-from nasa_explorer.preprocessing import build_passages, lexical_tokens, split_passages
+from nasa_explorer.preprocessing import build_passages, indexable_text, lexical_tokens, split_passages
 
 
 class PreparationTests(unittest.TestCase):
@@ -69,6 +69,31 @@ class PreparationTests(unittest.TestCase):
             self.assertTrue(passages[0]["passage_id"].startswith("mission:p"))
             self.assertEqual(passages[0]["source_url"], documents[0].source_url)
             self.assertEqual((root / "corpus/missions/mission.txt").read_text(), original)
+
+    def test_known_footer_is_removed_only_from_derived_passages(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original = (
+                "The Dawn mission explored Ceres using scientific instruments.\n\n"
+                "Discover More Topics From NASA\n\n"
+                "Related website navigation links appear here.\n"
+            )
+            self._repo(root, original)
+            documents = load_documents(root)
+            chunks = build_passages(documents)
+            self.assertEqual(len(chunks), 1)
+            self.assertIn("Dawn mission", chunks[0]["text"])
+            self.assertNotIn("Discover More Topics", chunks[0]["text"])
+            self.assertNotIn("navigation links", chunks[0]["text"])
+            self.assertEqual(documents[0].text, original)
+            self.assertEqual(
+                (root / "corpus/missions/mission.txt").read_text(encoding="utf-8"),
+                original,
+            )
+            self.assertEqual(
+                indexable_text("NASA text without a known footer."),
+                "NASA text without a known footer.",
+            )
 
     def test_hash_mismatch_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:

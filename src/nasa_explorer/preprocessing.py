@@ -66,11 +66,24 @@ def split_passages(text: str, max_words: int = 180) -> list[str]:
     return chunks
 
 
+# A precisely identified NASA webpage footer. Remove it only from derived
+# searchable passages, never from the authoritative original .txt file.
+KNOWN_FOOTER = re.compile(
+    r"(?im)^[ \t]*Discover More Topics From NASA[ \t]*(?:\r?\n|$)"
+)
+
+
+def indexable_text(text: str) -> str:
+    """Trim a known, standalone related-content footer for search indexing only."""
+    footer = KNOWN_FOOTER.search(text)
+    return text[:footer.start()].rstrip() if footer else text
+
+
 def build_passages(documents: list[SourceDocument], max_words: int = 180) -> list[dict]:
     """Attach exact source metadata to every original-text passage."""
     passages: list[dict] = []
     for doc in documents:
-        for index, passage in enumerate(split_passages(doc.text, max_words=max_words), start=1):
+        for index, passage in enumerate(split_passages(indexable_text(doc.text), max_words=max_words), start=1):
             passages.append({
                 "passage_id": f"{doc.document_id}:p{index:04d}",
                 "document_id": doc.document_id,

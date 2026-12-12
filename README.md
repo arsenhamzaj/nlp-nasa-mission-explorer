@@ -98,3 +98,53 @@ python scripts/evaluate_retrieval.py --top 5
 smoke questions. Their metrics are **not a validated measure of real user performance**.
 Next, review corpus quality flags and build a larger, independently labeled question
 set before comparing BM25, semantic embeddings and hybrid retrieval.
+
+## Phase 4–5 — Search and chat application
+
+### Local installation and launch (Python 3.11 recommended)
+
+From a PowerShell terminal in the repository folder:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-app.txt
+python scripts/prepare_corpus.py --root .
+python -m streamlit run app.py
+```
+
+The browser opens the NASA Mission Explorer chat interface. Choose:
+
+- **BM25** for offline keyword search (no model download).
+- **Semantic** for embedding similarity, or **Hybrid** to combine both rankings.
+  These modes need an initial Sentence Transformers model download.
+- **NASA evidence excerpts** for a fully offline, non-generative response:
+  the app displays exact source sentences and NASA article links.
+- **AI-generated answer** for optional text generation using an OpenAI API key.
+  This costs API usage and responses can still be mistaken or unsupported.
+  Set `OPENAI_API_KEY` and optionally `OPENAI_MODEL`
+  in your environment (see `.env.example`). The application never
+  commits your API key and does not call the API in offline evidence mode.
+
+The current collection is a fixed NASA snapshot, not a live NASA feed.
+The derived index trims only a precisely known standalone
+`Discover More Topics From NASA` footer, without changing the originals.
+All other quality flags remain for manual review.
+
+Semantic embeddings are cached in `data/derived/`; cached
+vectors are invalidated when passage text or model name changes. The model
+is only downloaded if you select Semantic or Hybrid search.
+
+### Evaluation and limitations
+
+```powershell
+python -m unittest discover -s tests -v
+python scripts/evaluate_retrieval.py --top 5
+```
+
+The evaluation seed set has only six source-labeled questions. It cannot
+establish reliable answer accuracy. We still need human-verified test questions,
+relevance judgments, negative examples, and a BM25/semantic/hybrid comparison.
+The NER experiment remains separate from the working retrieval system.
+
+The original Phase 1 notebook, original NASA corpus and source metadata remain intact.

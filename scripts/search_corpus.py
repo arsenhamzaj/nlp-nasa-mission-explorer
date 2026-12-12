@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 import sys
 
@@ -17,10 +16,7 @@ from nasa_explorer.retrieval import BM25Retriever
 
 
 def load_passages(root: Path) -> list[dict]:
-    filename = root / "data" / "derived" / "passages.jsonl"
-    if filename.is_file():
-        with filename.open("r", encoding="utf-8") as handle:
-            return [json.loads(line) for line in handle if line.strip()]
+    """Regenerate from verified originals to avoid trusting stale index files."""
     return build_passages(load_documents(root))
 
 
