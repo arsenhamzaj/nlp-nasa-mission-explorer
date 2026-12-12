@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CuratedTests(unittest.TestCase):
     def test_source_reviewed_first_spacecraft_fact(self):
         passages = load_curated_passages(ROOT)
-        self.assertEqual(len(passages), 2)
+        self.assertEqual(len(passages), 14)
         fact = passages[0]
         self.assertIn("Pioneer 1", fact["title"])
         self.assertIn("October 11, 1958", fact["text"])
@@ -30,6 +30,21 @@ class CuratedTests(unittest.TestCase):
             "https://science.nasa.gov/mission/pioneer-1-able-2/",
         )
         self.assertTrue(fact["curated"])
+
+    def test_expanded_nasa_topics_have_auditable_sources(self):
+        facts = load_curated_passages(ROOT)
+        self.assertEqual(len(facts), 14)
+        self.assertEqual(len({item["passage_id"] for item in facts}), 14)
+        for item in facts:
+            with self.subTest(item=item["passage_id"]):
+                self.assertTrue(item["source_url"].startswith(
+                    ("https://science.nasa.gov/", "https://www.nasa.gov/")
+                ))
+                self.assertTrue(item["reviewed_on"])
+                self.assertGreater(len(item["text"].split()), 12)
+        self.assertTrue(any("Artemis I" in item["title"] for item in facts))
+        self.assertTrue(any("Voyager 2" in item["title"] for item in facts))
+        self.assertTrue(any("Hubble" in item["title"] for item in facts))
 
     def test_nasa_history_is_separately_cited(self):
         history = next(
