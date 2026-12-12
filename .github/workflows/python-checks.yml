@@ -24,3 +24,9 @@ jobs:
         run: python scripts/evaluate_retrieval.py --top 5
       - name: Compile Python sources and Streamlit entry point
         run: python -m compileall -q app.py src scripts
+      - name: Evaluate provisional 24-question source-verified set
+        run: python scripts/evaluate_retrieval.py --seed data/evaluation/dev_queries.jsonl --top 5
+      - name: Install Streamlit UI test dependency
+        run: python -m pip install "streamlit>=1.44"
+      - name: Test Streamlit chat interaction without external API or embedding downloads
+        run: python -m unittest discover -s tests -p "test_streamlit_app.py" -v

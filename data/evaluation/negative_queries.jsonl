@@ -1,0 +1,5 @@
+{"query":"Can I book a passenger flight to Titan next Tuesday?","expected":"insufficient evidence","annotation":"provisional negative; must be reviewed manually"}
+{"query":"What is the weather forecast on Mars for December 31, 2099?","expected":"insufficient evidence","annotation":"provisional negative; must be reviewed manually"}
+{"query":"Who won the FIFA World Cup?","expected":"insufficient evidence","annotation":"provisional negative; must be reviewed manually"}
+{"query":"What is my NASA employee account password?","expected":"insufficient evidence","annotation":"provisional negative; must be reviewed manually"}
+{"query":"What will the spacecraft launch schedule be on January 1, 2100?","expected":"insufficient evidence","annotation":"provisional negative; must be reviewed manually"}
