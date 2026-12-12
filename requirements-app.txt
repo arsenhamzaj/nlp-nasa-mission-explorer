@@ -1,0 +1,5 @@
+# Install only when running semantic search, source-grounded generation or the UI.
+-r requirements.txt
+sentence-transformers>=3.4
+streamlit>=1.44
+openai>=1.65
