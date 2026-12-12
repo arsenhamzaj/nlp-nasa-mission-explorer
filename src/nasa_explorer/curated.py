@@ -11,6 +11,8 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse
 
+TRUSTED_NASA_HOSTS = frozenset({"science.nasa.gov", "www.nasa.gov"})
+
 
 def load_curated_passages(root: Path) -> list[dict]:
     path = Path(root) / "data" / "curated" / "verified_facts.jsonl"
@@ -34,8 +36,8 @@ def load_curated_passages(root: Path) -> list[dict]:
                 if not isinstance(entry[key], str) or not entry[key].strip():
                     raise ValueError(f"Invalid curated fact {key} on line {line_number}")
             url = urlparse(entry["source_url"])
-            if url.scheme != "https" or url.hostname != "science.nasa.gov":
-                raise ValueError(f"Curated fact source is not NASA Science on line {line_number}")
+            if url.scheme != "https" or url.hostname not in TRUSTED_NASA_HOSTS:
+                raise ValueError(f"Curated fact source is not an approved official NASA domain on line {line_number}")
             seen_ids.add(item_id)
             entries.append({
                 "passage_id": f"curated:{item_id}",

@@ -10,6 +10,7 @@ import re
 from urllib.parse import urlparse
 
 from .preprocessing import lexical_tokens
+from .curated import TRUSTED_NASA_HOSTS
 
 
 QUESTION_TERMS = frozenset({
@@ -35,6 +36,19 @@ FIRST_SPACECRAFT_MISSION = re.compile(
     r"\bfirst\b(?:\W+\w+){0,4}\W+\b(?:mission|spacecraft|launch)\b",
     re.IGNORECASE,
 )
+
+
+def is_first_research_query(query: str) -> bool:
+    """Identify NASA's earliest research rather than a specific first mission."""
+    words = set(lexical_tokens(query))
+    return (
+        "research" in words
+        and ("first" in words or "earliest" in words)
+        and (
+            "nasa" in words
+            or bool(re.search(r"\b(?:this|that|it)\b", query, re.I))
+        )
+    )
 
 
 def _sentences(text: str) -> list[str]:
@@ -84,6 +98,10 @@ def _date_answer_sentence(query: str, hit: dict) -> str | None:
 
 def answer_bearing_hits(query: str, hits: list[dict]) -> list[dict]:
     """Return only passages that can support the requested answer type."""
+    if is_first_research_query(query):
+        # Dates from unrelated missions cannot establish an earliest
+        # research project; none is documented as such by this corpus.
+        return []
     if not WHEN_QUESTION.search(query):
         return hits
     dated: list[dict] = []
@@ -179,7 +197,7 @@ def build_evidence(query: str, hits: list[dict], limit: int = 4) -> list[dict]:
             break
         url = hit["source_url"]
         parsed = urlparse(url)
-        if parsed.scheme != "https" or parsed.hostname != "science.nasa.gov":
+        if parsed.scheme != "https" or parsed.hostname not in TRUSTED_NASA_HOSTS:
             raise ValueError("Unexpected non-NASA evidence URL")
         passage_id = hit["passage_id"]
         if passage_id in used:

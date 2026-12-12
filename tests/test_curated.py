@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CuratedTests(unittest.TestCase):
     def test_source_reviewed_first_spacecraft_fact(self):
         passages = load_curated_passages(ROOT)
-        self.assertEqual(len(passages), 1)
+        self.assertEqual(len(passages), 2)
         fact = passages[0]
         self.assertIn("Pioneer 1", fact["title"])
         self.assertIn("October 11, 1958", fact["text"])
@@ -30,6 +30,18 @@ class CuratedTests(unittest.TestCase):
             "https://science.nasa.gov/mission/pioneer-1-able-2/",
         )
         self.assertTrue(fact["curated"])
+
+    def test_nasa_history_is_separately_cited(self):
+        history = next(
+            p for p in load_curated_passages(ROOT)
+            if p["passage_id"] == "curated:nasa-naca-research-origins"
+        )
+        self.assertIn("October 1, 1958", history["text"])
+        self.assertIn("1915", history["text"])
+        self.assertEqual(
+            history["source_url"],
+            "https://www.nasa.gov/history/65-years-ago-nasa-begins-operations/",
+        )
 
     def test_original_corpus_count_unchanged(self):
         self.assertEqual(len(load_documents(ROOT)), 150)

@@ -185,3 +185,19 @@ This deliberately conservative check is not a general-purpose QA guarantee.
 
 To update locally, stop Streamlit (Ctrl+C), run `git pull --ff-only origin main`,
 then relaunch the existing virtual environment; no dependencies are changed.
+
+## Historical first-research questions and follow-ups
+
+The earlier offline pipeline incorrectly treated a 1991 UARS launch date on the
+ATLAS page as the date of NASA's first research. A separate NASA History source
+now establishes NASA's October 1, 1958 start and its inherited NACA research
+(founded in 1915), without pretending to identify a unique first project.
+The original 150 source documents remain untouched.
+
+The chat now recognizes questions about 'first NASA research' and explains
+what the verified history does and does not establish. Follow-ups such as
+'is this the first research?' can refer to the earlier source, including
+correcting a previously displayed ATLAS/UARS date. Other ambiguous 'this/that'
+follow-ups ask for the named event rather than producing random excerpts.
+This is a limited safeguard, not general multi-turn reasoning or a guarantee
+of factual question answering.

@@ -14,6 +14,12 @@ sys.path.insert(0, str(ROOT / "src"))
 from nasa_explorer.answering import evidence_only_answer, generate_grounded_answer
 from nasa_explorer.corpus import load_documents
 from nasa_explorer.curated import load_curated_passages
+from nasa_explorer.history import (
+    historical_first_research_answer,
+    is_referential_followup,
+    unresolved_reference_answer,
+)
+from nasa_explorer.answering import is_first_research_query
 from nasa_explorer.hybrid import HybridRetriever
 from nasa_explorer.preprocessing import build_passages
 from nasa_explorer.retrieval import BM25Retriever
@@ -133,17 +139,34 @@ if question:
 
     with st.chat_message("assistant"):
         try:
-            hits = engine.search(question, top_k=15 if question.strip().lower().startswith("when ") else 5)
-            if answer_mode.startswith("AI-generated"):
-                if not os.environ.get("OPENAI_API_KEY"):
-                    st.warning("OPENAI_API_KEY is not set. Showing NASA evidence excerpts instead.")
-                    result = evidence_only_answer(question, hits)
-                else:
-                    result = generate_grounded_answer(
-                        question, hits, model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
-                    )
+            previous_messages = st.session_state.messages[:-1]
+            if is_first_research_query(question):
+                result = historical_first_research_answer(
+                    question,
+                    load_curated_passages(ROOT),
+                    previous_messages=previous_messages,
+                )
+            elif is_referential_followup(question):
+                result = unresolved_reference_answer(question)
             else:
-                result = evidence_only_answer(question, hits)
+                hits = engine.search(
+                    question,
+                    top_k=15 if question.strip().lower().startswith("when ") else 5,
+                )
+                if answer_mode.startswith("AI-generated"):
+                    if not os.environ.get("OPENAI_API_KEY"):
+                        st.warning(
+                            "OPENAI_API_KEY is not set. Showing NASA evidence excerpts instead."
+                        )
+                        result = evidence_only_answer(question, hits)
+                    else:
+                        result = generate_grounded_answer(
+                            question,
+                            hits,
+                            model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
+                        )
+                else:
+                    result = evidence_only_answer(question, hits)
         except Exception as exc:
             st.error(f"Search or answer generation failed: {exc}")
             result = {
