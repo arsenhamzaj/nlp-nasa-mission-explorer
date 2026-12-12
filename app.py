@@ -133,7 +133,7 @@ if question:
 
     with st.chat_message("assistant"):
         try:
-            hits = engine.search(question, top_k=5)
+            hits = engine.search(question, top_k=15 if question.strip().lower().startswith("when ") else 5)
             if answer_mode.startswith("AI-generated"):
                 if not os.environ.get("OPENAI_API_KEY"):
                     st.warning("OPENAI_API_KEY is not set. Showing NASA evidence excerpts instead.")

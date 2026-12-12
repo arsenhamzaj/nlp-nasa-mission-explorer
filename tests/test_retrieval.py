@@ -35,6 +35,10 @@ class RetrievalTests(unittest.TestCase):
         hits = self.retriever.search("3D rover", top_k=1)
         self.assertEqual(hits[0]["passage_id"], "mars:p0001")
 
+    def test_question_words_do_not_outweigh_subject_terms(self):
+        relevant = self.retriever.search("When did Juno study Jupiter?", top_k=1)
+        self.assertEqual(relevant[0]["passage_id"], "juno:p0001")
+
     def test_unmatched_query_returns_no_hits(self):
         self.assertEqual(self.retriever.search("unfindablexyz"), [])
 

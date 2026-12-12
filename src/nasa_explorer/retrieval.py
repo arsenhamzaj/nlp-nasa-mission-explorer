@@ -8,6 +8,23 @@ from math import log
 from .preprocessing import lexical_tokens
 
 
+# These are common question scaffolding words, not mission identifiers.
+# Keep 'not', dates, names and scientific terms in the query.
+QUERY_FILLER = frozenset({
+    "when", "did", "do", "does", "its", "what", "which", "who",
+    "where", "why", "how", "is", "are", "was", "were", "a", "an",
+    "the", "to", "of", "in", "on", "for", "my", "me", "tell",
+    "about", "can", "you", "it",
+})
+
+
+def retrieval_terms(query: str) -> set[str]:
+    words = set(lexical_tokens(query))
+    important = words - QUERY_FILLER
+    return important or words
+
+
+
 class BM25Retriever:
     """Rank passages using lexical evidence; does not generate answers."""
 
@@ -41,7 +58,7 @@ class BM25Retriever:
             raise ValueError("top_k must be positive")
         scores: dict[int, float] = defaultdict(float)
         count = len(self.passages)
-        for term in set(lexical_tokens(query)):
+        for term in retrieval_terms(query):
             posting_list = self.postings.get(term, [])
             df = len(posting_list)
             if not df:

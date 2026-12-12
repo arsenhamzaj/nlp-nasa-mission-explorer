@@ -9,6 +9,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from nasa_explorer.curated import load_curated_passages
 from nasa_explorer.corpus import load_documents
+from nasa_explorer.preprocessing import build_passages
+from nasa_explorer.retrieval import BM25Retriever
+from nasa_explorer.answering import evidence_only_answer
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +33,26 @@ class CuratedTests(unittest.TestCase):
 
     def test_original_corpus_count_unchanged(self):
         self.assertEqual(len(load_documents(ROOT)), 150)
+
+    def test_first_mission_natural_question_returns_authoritative_date(self):
+        passages = build_passages(load_documents(ROOT)) + load_curated_passages(ROOT)
+        engine = BM25Retriever(passages)
+        for question in (
+            "when did nasa do its first mission",
+            "When did NASA do its first mission?",
+        ):
+            with self.subTest(question=question):
+                hits = engine.search(question, top_k=15)
+                source_ids = [hit["passage_id"] for hit in hits]
+                self.assertIn("curated:first-nasa-spacecraft-pioneer-1", source_ids)
+                answer = evidence_only_answer(question, hits)
+                self.assertEqual(answer["mode"], "extractive-answer")
+                self.assertIn("October 11, 1958", answer["answer"])
+                self.assertIn("Pioneer 1", answer["answer"])
+                self.assertEqual(
+                    answer["sources"][0]["source_url"],
+                    "https://science.nasa.gov/mission/pioneer-1-able-2/",
+                )
 
     def test_optional_curated_facts_file(self):
         with tempfile.TemporaryDirectory() as folder:
