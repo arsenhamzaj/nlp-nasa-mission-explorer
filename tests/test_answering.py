@@ -66,11 +66,11 @@ class AnsweringTests(unittest.TestCase):
 
     def test_question_starters_are_not_mistaken_for_named_phrases(self):
         self.assertTrue(evidence_is_plausible(
-            "Which NASA mission studied Ceres?",
+            "Which NASA spacecraft explored Ceres?",
             HITS,
         ))
         self.assertTrue(evidence_is_plausible(
-            "What Ceres mission did NASA launch in 2015?",
+            "What Ceres dwarf planet did NASA explore?",
             HITS,
         ))
 
