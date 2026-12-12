@@ -25,7 +25,8 @@ def main() -> int:
     root = args.root.resolve()
     documents = load_documents(root)
     report = audit_documents(documents)
-    passages = build_passages(documents, max_words=args.max_words)
+    curated = load_curated_passages(root)
+    passages = build_passages(documents, max_words=args.max_words) + curated
     report["known_footer_trims_in_derived_index"] = sum(bool(KNOWN_FOOTER.search(doc.text)) for doc in documents)
     report["passage_count"] = len(passages)
     report["curated_fact_passages"] = len(curated)
