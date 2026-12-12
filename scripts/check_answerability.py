@@ -59,6 +59,9 @@ def main() -> int:
         "abstained_for_negatives": unsupported,
         "warning": "Not validated accuracy. Questions and labels are provisional.",
     }, indent=2))
+    if supported != len(positives) or unsupported != len(negatives):
+        print("Smoke regression failure: investigate query relevance/abstention.")
+        return 1
     return 0
 
 

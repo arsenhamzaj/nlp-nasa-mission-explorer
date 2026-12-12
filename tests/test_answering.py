@@ -64,6 +64,16 @@ class AnsweringTests(unittest.TestCase):
         self.assertTrue(evidence_is_plausible("Who explored Ceres in 2015?", HITS))
         self.assertTrue(evidence_is_plausible("Which dwarf planet did NASA explore?", HITS))
 
+    def test_question_starters_are_not_mistaken_for_named_phrases(self):
+        self.assertTrue(evidence_is_plausible(
+            "Which NASA mission studied Ceres?",
+            HITS,
+        ))
+        self.assertTrue(evidence_is_plausible(
+            "What Ceres mission did NASA launch in 2015?",
+            HITS,
+        ))
+
     def test_rejects_non_nasa_citations(self):
         invalid = [{**HITS[0], "source_url": "https://example.com/article"}]
         with self.assertRaisesRegex(ValueError, "non-NASA"):

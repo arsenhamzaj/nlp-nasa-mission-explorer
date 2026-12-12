@@ -38,13 +38,20 @@ def evidence_is_plausible(query: str, hits: list[dict]) -> bool:
     # Require distinctive literal anchors such as JWST, NASA, ESA, and FIFA.
     # A shared generic word like "world" is not evidence about the World Cup.
     acronyms = {term for term in re.findall(r"\b[A-Z][A-Z0-9]{1,}\b", query)}
-    named_phrases = [
-        r"[-\s]+".join(re.escape(part) for part in phrase.split())
-        for phrase in re.findall(
-            r"\b(?:[A-Z][a-z]+|[A-Z]{2,})(?:\s+(?:[A-Z][a-z]+|[A-Z]{2,})){1,}\b",
-            query,
-        )
-    ]
+    named_phrases = []
+    for phrase in re.findall(
+        r"\b(?:[A-Z][a-z]+|[A-Z]{2,})(?:\s+(?:[A-Z][a-z]+|[A-Z]{2,})){1,}\b",
+        query,
+    ):
+        words = phrase.split()
+        # "Which NASA spacecraft..." and "What Moon crater..." are
+        # grammatical questions, NOT the proper names "Which NASA"/"What Moon".
+        if words[0].casefold() in QUESTION_TERMS:
+            words = words[1:]
+        if len(words) > 1:
+            named_phrases.append(
+                r"[-\s]+".join(re.escape(part) for part in words)
+            )
     for hit in hits[:5]:
         source_text = hit["title"] + " " + hit["text"]
         source_terms = set(lexical_tokens(source_text))
