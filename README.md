@@ -201,3 +201,22 @@ correcting a previously displayed ATLAS/UARS date. Other ambiguous 'this/that'
 follow-ups ask for the named event rather than producing random excerpts.
 This is a limited safeguard, not general multi-turn reasoning or a guarantee
 of factual question answering.
+
+## Optional local extractive question answering
+
+The Streamlit response mode **Local extractive answers (AI model)** uses the
+SQuAD2-tuned `deepset/minilm-uncased-squad2` reader to extract
+short spans from original NASA source passages. It is loaded locally and only
+downloaded when the user selects this mode. Initial download requires internet;
+subsequent runs use the local model cache. This mode does not need an OpenAI key.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-reader.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+An exact extracted phrase is **not proof** the model answered correctly.
+The system checks that the phrase occurs in the cited article and uses
+additional guards for dates and numbered NASA research questions. If
+confidence is too low, it displays source passages instead. Model scores
+are not calibrated factual confidence, and results require human evaluation.

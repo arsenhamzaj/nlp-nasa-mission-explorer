@@ -1,0 +1,4 @@
+# Optional: local SQuAD2-style extractive QA, on top of app dependencies.
+# The model is downloaded from Hugging Face on first use.
+-r requirements-app.txt
+transformers>=4.45,<6.0

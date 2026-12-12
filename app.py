@@ -24,6 +24,7 @@ from nasa_explorer.answering import research_order
 from nasa_explorer.hybrid import HybridRetriever
 from nasa_explorer.preprocessing import build_passages
 from nasa_explorer.retrieval import BM25Retriever
+from nasa_explorer.reader import DEFAULT_QA_MODEL, load_local_reader, local_extractive_answer
 from nasa_explorer.semantic import DEFAULT_MODEL, SemanticRetriever
 
 
@@ -52,6 +53,12 @@ def build_engine(method: str, model_name: str):
     if method == "Semantic":
         return semantic, len(documents), len(passages)
     return HybridRetriever(lexical, semantic), len(documents), len(passages)
+
+
+@st.cache_resource(show_spinner=False)
+def build_local_reader(model_name: str = DEFAULT_QA_MODEL):
+    """Load the optional local extractive QA model once per process."""
+    return load_local_reader(model_name)
 
 
 def show_sources(sources: list[dict]) -> None:
@@ -86,9 +93,15 @@ with st.sidebar:
     )
     answer_mode = st.radio(
         "Response mode",
-        ["NASA evidence excerpts", "AI-generated answer (API key required)"],
-        help="Offline excerpts are not synthesized answers. Generated answers can contain mistakes.",
+        ["NASA evidence excerpts", "Local extractive answers (AI model)", "AI-generated answer (API key required)"],
+        help=(
+            "Offline evidence excerpts are not synthesized answers. The optional "
+            "local reader extracts possible answers from the sources. "
+            "Generated answers require an API key."
+        ),
     )
+    if answer_mode.startswith("Local extractive"):
+        st.caption(f"Local reader: {DEFAULT_QA_MODEL}. Initial selection downloads a model.")
     st.caption("The Phase 1 notebook and original NASA documents are unchanged.")
     if st.button("Clear conversation"):
         st.session_state.messages = []
@@ -162,7 +175,15 @@ if question:
                     lookup_question,
                     top_k=15 if lookup_question.strip().lower().startswith("when ") else 5,
                 )
-                if answer_mode.startswith("AI-generated"):
+                if answer_mode.startswith("Local extractive"):
+                    with st.spinner("Loading local question-answering model..."):
+                        reader = build_local_reader()
+                    result = local_extractive_answer(
+                        lookup_question,
+                        hits,
+                        reader,
+                    )
+                elif answer_mode.startswith("AI-generated"):
                     if not os.environ.get("OPENAI_API_KEY"):
                         st.warning(
                             "OPENAI_API_KEY is not set. Showing NASA evidence excerpts instead."
