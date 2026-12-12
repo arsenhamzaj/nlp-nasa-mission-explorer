@@ -77,3 +77,24 @@ The passages are preparation data, not a search engine or chatbot.
 
 **Next milestone:** review flagged source text and build a BM25 retrieval baseline
 with test questions and source-linked results. NER remains experimental and optional.
+
+
+## Phase 3 — BM25 passage search baseline
+
+The repository now includes a minimal **working search engine** (not a chatbot).
+It reads the 653 or so prepared, source-linked passages and ranks matching passages
+with BM25, giving NASA article titles extra weight. It uses conservative lexical
+tokens that preserve names such as Mars, Ceres, JWST, 3D and A-Train.
+
+From the repository root:
+
+```powershell
+python scripts/prepare_corpus.py --root .
+python scripts/search_corpus.py "Which spacecraft explored Ceres?" --top 5
+python scripts/evaluate_retrieval.py --top 5
+```
+
+`data/evaluation/seed_queries.jsonl` contains six provisional source-labeled
+smoke questions. Their metrics are **not a validated measure of real user performance**.
+Next, review corpus quality flags and build a larger, independently labeled question
+set before comparing BM25, semantic embeddings and hybrid retrieval.

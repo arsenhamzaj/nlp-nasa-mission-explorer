@@ -18,3 +18,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate and prepare all committed NASA documents
         run: python scripts/prepare_corpus.py --root .
+      - name: Smoke test BM25 passage search
+        run: python scripts/search_corpus.py "Ceres Dawn spacecraft" --top 3
+      - name: Run provisional seed-query evaluation
+        run: python scripts/evaluate_retrieval.py --top 5
