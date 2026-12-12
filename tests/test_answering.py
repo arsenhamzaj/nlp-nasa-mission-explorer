@@ -79,6 +79,29 @@ class AnsweringTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non-NASA"):
             build_evidence("Ceres", invalid)
 
+    def test_earliest_nasa_research_is_not_proven_by_unrelated_dates(self):
+        from nasa_explorer.answering import answer_bearing_hits, is_first_research_query
+
+        unrelated = [{
+            **HITS[0],
+            "passage_id": "atlas:p0001",
+            "title": "ATLAS",
+            "text": (
+                "NASA's Upper Atmosphere Research Satellite was launched "
+                "in September 1991. This was a research mission."
+            ),
+        }]
+        for question in (
+            "when did nasa do its first research",
+            "When did NASA do its first research?",
+            "is this the first research?",
+        ):
+            with self.subTest(question=question):
+                self.assertTrue(is_first_research_query(question))
+                self.assertEqual(answer_bearing_hits(question, unrelated), [])
+                reply = evidence_only_answer(question, unrelated)
+                self.assertEqual(reply["mode"], "insufficient-evidence")
+
     def test_when_question_rejects_unrelated_dated_passages(self):
         unrelated = [{
             **HITS[0],

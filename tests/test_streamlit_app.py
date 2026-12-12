@@ -47,6 +47,58 @@ class StreamlitApplicationTests(unittest.TestCase):
             "https://science.nasa.gov/mission/pioneer-1-able-2/",
         )
 
+    def test_first_research_question_gives_history_not_1991(self):
+        script = Path(__file__).resolve().parents[1] / "app.py"
+        at = AppTest.from_file(str(script), default_timeout=30).run()
+        at.chat_input[0].set_value("when did nasa do its first research").run(timeout=30)
+        self.assertFalse(at.exception, str(list(at.exception)))
+        reply = at.session_state["messages"][-1]
+        self.assertIn("October 1, 1958", reply["content"])
+        self.assertIn("do not identify one specific", reply["content"])
+        self.assertNotIn("September 1991", reply["content"])
+        self.assertEqual(
+            reply["sources"][0]["source_url"],
+            "https://www.nasa.gov/history/65-years-ago-nasa-begins-operations/",
+        )
+
+    def test_first_research_followup_does_not_restart_keyword_search(self):
+        script = Path(__file__).resolve().parents[1] / "app.py"
+        at = AppTest.from_file(str(script), default_timeout=30).run()
+        at.chat_input[0].set_value("when did nasa do its first research").run(timeout=30)
+        at.chat_input[0].set_value("is this the first research?").run(timeout=30)
+        self.assertFalse(at.exception, str(list(at.exception)))
+        reply = at.session_state["messages"][-1]
+        self.assertIn("previous source", reply["content"])
+        self.assertIn("1958", reply["content"])
+        self.assertNotIn("ATLAS series", reply["content"])
+
+    def test_atlas_uars_followup_corrects_historical_mistake(self):
+        script = Path(__file__).resolve().parents[1] / "app.py"
+        at = AppTest.from_file(str(script), default_timeout=30).run()
+        at.session_state["messages"] = [
+            {"role": "user", "content": "when did nasa do its first research"},
+            {
+                "role": "assistant",
+                "content": "According to NASA: UARS launched in September 1991.",
+                "sources": [{
+                    "reference": 1,
+                    "passage_id": "atlas:p0001",
+                    "title": "ATLAS",
+                    "source_url": "https://science.nasa.gov/mission/atlas/",
+                    "text": "NASA's Upper Atmosphere Research Satellite (UARS) launched in September 1991.",
+                    "excerpt": "UARS launched in September 1991.",
+                }],
+            },
+        ]
+        at.run()
+        at.chat_input[0].set_value("is this the first research?").run(timeout=30)
+        self.assertFalse(at.exception, str(list(at.exception)))
+        reply = at.session_state["messages"][-1]
+        self.assertTrue(reply["content"].startswith("No."))
+        self.assertIn("1991", reply["content"])
+        self.assertIn("1958", reply["content"])
+        self.assertEqual(len(reply["sources"]), 2)
+
     def test_start_and_search_without_model_key(self):
         script = Path(__file__).resolve().parents[1] / "app.py"
         at = AppTest.from_file(str(script), default_timeout=30).run()
